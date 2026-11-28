@@ -46,7 +46,7 @@ type Cena =
       tamanhoTitulo?: number;
       linha: string;
       italico: string;
-      origemQuadro?: string;
+      topoTitulo?: number;
     }
   | {
       tipo: "paty";
@@ -226,74 +226,61 @@ const Palavras: React.FC<{ palavras?: Palavra[]; de: number }> = ({
 
 // ---------- cenas ----------
 
+// Abertura: imagem original da Paty em tela cheia + título gigante + frase (Paty, 28/11: "não gostei da capa nude,
+// prefiro a imagem original").
 const CenaCapa: React.FC<{
   c: Extract<Cena, { tipo: "capa" }>;
   fala: string;
   dur: number;
-}> = ({ c, fala, dur }) => {
+  origem: string;
+}> = ({ c, fala, dur, origem }) => {
   const f = useCurrentFrame();
-  const quadro = interpolate(f, [0, 12], [0, 1], { ...clamp, easing: suave });
+  const a = interpolate(f, [0, 12], [0, 1], { ...clamp, easing: suave });
   const sub = interpolate(f, [14, 26], [0, 1], { ...clamp, easing: suave });
+  const topo = c.topoTitulo ?? 110;
   return (
-    <AbsoluteFill style={{ backgroundColor: COR.areia }}>
-      <div style={{ position: "absolute", top: 150, left: 70 }}>
-        <Etiqueta
-          texto="Bastidores da Impactar"
-          fio={quadro}
-          cor={COR.azulAuxiliar}
-        />
+    <AbsoluteFill>
+      <Aproxima dur={dur} base={1.08} origem={origem}>
+        <Midia a={{ arquivo: fala, inicio: c.de }} />
+      </Aproxima>
+      <AbsoluteFill style={{ background: DEGRADE }} />
+      <div
+        style={{
+          position: "absolute",
+          top: topo - 50,
+          left: 0,
+          right: 0,
+          textAlign: "center",
+        }}
+      >
+        <div style={{ display: "inline-block" }}>
+          <Etiqueta texto="Bastidores da Impactar" fio={a} />
+        </div>
       </div>
       <PalavraGigante
         texto={c.titulo}
         dur={dur + 10}
-        top={215}
-        tamanho={c.tamanhoTitulo ?? 250}
-        cor={COR.petroleo}
+        top={topo}
+        tamanho={c.tamanhoTitulo ?? 220}
       />
       <div
         style={{
           position: "absolute",
-          top: 500,
-          left: 110,
-          right: 110,
-          height: 960,
-          overflow: "hidden",
-          opacity: quadro,
-          transform: `translateY(${(1 - quadro) * 26}px)`,
-        }}
-      >
-        <AbsoluteFill
-          style={{
-            transform: "scale(1.25)",
-            transformOrigin: c.origemQuadro ?? "50% 60%",
-          }}
-        >
-          <OffthreadVideo
-            src={staticFile(fala)}
-            trimBefore={Math.round(c.de * FPS)}
-            muted
-            style={{ width: "100%", height: "100%", objectFit: "cover" }}
-          />
-        </AbsoluteFill>
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          top: 1500,
-          left: 60,
+          left: 96,
           right: 60,
-          textAlign: "center",
+          bottom: 400,
           fontFamily: SERIF,
-          fontSize: 70,
-          lineHeight: 1.1,
-          color: COR.petroleo,
+          fontSize: 76,
+          lineHeight: 1.08,
+          color: COR.fundoClaro,
+          textShadow: "0 2px 18px rgba(7,33,38,0.6)",
           opacity: sub,
-          transform: `translateY(${(1 - sub) * 20}px)`,
+          transform: `translateY(${(1 - sub) * 22}px)`,
         }}
       >
         {c.linha}
         <br />
-        <span style={{ fontStyle: "italic", color: COR.azulAuxiliar }}>
+        <span style={{ fontStyle: "italic", color: COR.nude }}>
           {c.italico}
         </span>
       </div>
@@ -554,7 +541,7 @@ export const Editorial: React.FC<EditorialProps> = (p) => {
             premountFor={FPS}
           >
             {c.tipo === "capa" ? (
-              <CenaCapa c={c} fala={p.fala} dur={dur} />
+              <CenaCapa c={c} fala={p.fala} dur={dur} origem={p.origemPaty} />
             ) : c.tipo === "paty" ? (
               <>
                 <Aproxima dur={dur} base={c.zoom ?? 1.08} origem={p.origemPaty}>
@@ -638,7 +625,7 @@ export const ED_CORTEJO: EditorialProps = {
       tamanhoTitulo: 200,
       linha: "não começa quando",
       italico: "a música toca…",
-      origemQuadro: "50% 30%",
+      topoTitulo: 1040,
     },
     {
       tipo: "paty",
