@@ -11,6 +11,8 @@ import {
 import { Still } from "remotion";
 import {
   CAPA_CORTEJO,
+  CAPA_CORTEJO2,
+  CAPA_ENTRADA2,
   CAPA_ENTRADA,
   CAPA_UNICO,
   CapaFala,
@@ -128,6 +130,20 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={ED_UNICO}
         durationInFrames={duracaoEditorial(ED_UNICO)}
         fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="CapaFalaCortejo2"
+        component={CapaFala}
+        defaultProps={CAPA_CORTEJO2}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="CapaFalaEntrada2"
+        component={CapaFala}
+        defaultProps={CAPA_ENTRADA2}
         width={1080}
         height={1920}
       />

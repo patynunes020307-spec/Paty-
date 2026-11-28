@@ -710,3 +710,21 @@ export const CAPA_UNICO: CapaFalaProps = {
   zoom: 1.15,
   origem: "50% 100%",
 };
+
+export const CAPA_CORTEJO2: CapaFalaProps = {
+  foto: "brutos/cortejo2/capa.jpg",
+  kicker: "Bastidores da Impactar",
+  linha: "Quem decide a ordem",
+  italico: "das entradas?",
+  zoom: 1.15,
+  origem: "50% 100%",
+};
+
+export const CAPA_ENTRADA2: CapaFalaProps = {
+  foto: "brutos/entrada2/capa.jpg",
+  kicker: "Bastidores da Impactar",
+  linha: "Decoração linda.",
+  italico: "E o ritmo da entrada?",
+  zoom: 1.15,
+  origem: "50% 100%",
+};
