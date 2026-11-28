@@ -2,7 +2,9 @@ import { Composition } from "remotion";
 import {
   duracaoEditorial,
   ED_CORTEJO,
+  ED_CORTEJO2,
   ED_ENTRADA,
+  ED_ENTRADA2,
   ED_UNICO,
   Editorial,
 } from "./Editorial";
@@ -98,6 +100,24 @@ export const RemotionRoot: React.FC = () => {
         component={Editorial}
         defaultProps={ED_ENTRADA}
         durationInFrames={duracaoEditorial(ED_ENTRADA)}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="EditorialCortejo2"
+        component={Editorial}
+        defaultProps={ED_CORTEJO2}
+        durationInFrames={duracaoEditorial(ED_CORTEJO2)}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="EditorialEntrada2"
+        component={Editorial}
+        defaultProps={ED_ENTRADA2}
+        durationInFrames={duracaoEditorial(ED_ENTRADA2)}
         fps={30}
         width={1080}
         height={1920}

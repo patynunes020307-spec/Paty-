@@ -15,6 +15,8 @@ import { Check, Etiqueta, Legenda } from "./FalaPaty";
 import { LEGENDA_CORTEJO } from "./legendas/cortejo";
 import { LEGENDA_ENTRADA } from "./legendas/entrada";
 import { LEGENDA_UNICO } from "./legendas/unico";
+import { LEGENDA_CORTEJO2 } from "./legendas/cortejo2";
+import { LEGENDA_ENTRADA2 } from "./legendas/entrada2";
 
 // Reels falados da Paty em estilo EDITORIAL — mecânica da referência enviada em 28/11/2026
 // (referencias/ref-2026-11-28-efeitos.mp4), adaptada à identidade da Impactar:
@@ -81,6 +83,8 @@ type Cena =
       tamanhoGigante?: number;
       /** Chamada para ação + logo original no fim (decisão da Paty, 28/11/2026 — exceção ao Guia). */
       cta?: string;
+      /** segundos (desde o início da tela final) em que a chamada entra; padrão 1,2 s */
+      ctaEm?: number;
       logo?: boolean;
     };
 
@@ -461,11 +465,22 @@ const CenaFinal: React.FC<{
   const f = useCurrentFrame();
   const a = interpolate(f, [0, 12], [0, 1], { ...clamp, easing: suave });
   const b = interpolate(f, [16, 28], [0, 1], { ...clamp, easing: suave });
-  const ch = interpolate(f, [36, 50], [0, 1], { ...clamp, easing: suave });
-  const fioCta = interpolate(f, [44, 59], [0, 1], { ...clamp, easing: suave });
-  const lg = interpolate(f, [54, 68], [0, 1], { ...clamp, easing: suave });
+  const k = Math.round((c.ctaEm ?? 1.2) * FPS);
+  const ch = interpolate(f, [k, k + 14], [0, 1], { ...clamp, easing: suave });
+  const fioCta = interpolate(f, [k + 8, k + 23], [0, 1], {
+    ...clamp,
+    easing: suave,
+  });
+  const lg = interpolate(f, [k + 18, k + 32], [0, 1], {
+    ...clamp,
+    easing: suave,
+  });
+  // aproximação lenta da tela inteira: nada fica parado
+  const z = interpolate(f, [0, dur], [1, 1.04], clamp);
   return (
-    <AbsoluteFill style={{ backgroundColor: COR.fundoClaro }}>
+    <AbsoluteFill
+      style={{ backgroundColor: COR.fundoClaro, transform: `scale(${z})` }}
+    >
       {c.cta ? (
         <div
           style={{
@@ -939,6 +954,186 @@ export const ED_UNICO: EditorialProps = {
       antes: "você só vive o",
       gigante: "MOMENTO",
       cta: "Vai casar em BH? Chama no direct",
+      logo: true,
+    },
+  ],
+};
+
+// ======================= gravações novas (IMG_9676 e IMG_9675, com tranças) =======================
+
+// Cortejo NOVO — IMG_9676, montagem: 3,00–15,75 · 53,15–64,30 · 65,45–71,53 (sem recomeços e sem "Obrigado").
+export const ED_CORTEJO2: EditorialProps = {
+  fala: "brutos/cortejo2/fala-ret.mp4",
+  ini: 0,
+  fimVoz: 29.98,
+  origemPaty: "50% 100%",
+  topoDividida: -470,
+  legenda: LEGENDA_CORTEJO2,
+  cenas: [
+    {
+      tipo: "capa",
+      de: 0,
+      ate: 3.46,
+      titulo: "CORTEJO",
+      tamanhoTitulo: 200,
+      linha: "Quem decide a ordem",
+      italico: "das entradas?",
+    },
+    {
+      tipo: "paty",
+      de: 3.46,
+      ate: 5.2,
+      zoom: 1.2,
+      palavras: [
+        { texto: "NA HORA?", de: 4.6, ate: 5.2, top: 60, tamanho: 180 },
+      ],
+    },
+    { tipo: "paty", de: 5.2, ate: 7.72 },
+    {
+      tipo: "apoio",
+      de: 7.72,
+      ate: 9.7,
+      arquivo: `${CJ}equipe-roda-9605.jpg`,
+      enquadramento: "50% 40%",
+      palavras: [{ texto: "ANTES", de: 8.61, ate: 9.7, top: 150 }],
+    },
+    {
+      tipo: "dividida",
+      de: 9.7,
+      ate: 14.9,
+      apoios: [
+        { arquivo: `${CJ}entrada-9635.mp4`, inicio: 2.0, ate: 12.83 },
+        { arquivo: `${CJ}corredor-9647.mp4`, inicio: 10.0, ate: 14.9 },
+      ],
+      lista: {
+        titulo: "Decidido muito antes:",
+        itens: [
+          { texto: "Quem entra com você", em: 9.75 },
+          { texto: "Em qual ordem", em: 10.9 },
+          { texto: "Em qual música", em: 11.75 },
+        ],
+      },
+    },
+    {
+      tipo: "cartao",
+      de: 14.9,
+      ate: 17.73,
+      cartao: { arquivo: `${CJ}equipe-9608.mp4`, inicio: 0.5 },
+    },
+    {
+      tipo: "apoio",
+      de: 17.73,
+      ate: 20.5,
+      arquivo: `${CJ}altar-9636.mp4`,
+      inicio: 2.2,
+    },
+    {
+      tipo: "apoio",
+      de: 20.5,
+      ate: 24.0,
+      arquivo: `${CJ}corredor-9647.mp4`,
+      inicio: 14.0,
+      palavras: [
+        { texto: "RITMO", de: 22.2, ate: 22.95, top: 200 },
+        { texto: "SENTIDO", de: 22.95, ate: 24.0, top: 200, tamanho: 190 },
+      ],
+    },
+    { tipo: "paty", de: 24.0, ate: 26.05, zoom: 1.2 },
+    { tipo: "paty", de: 26.05, ate: 27.66 },
+    {
+      tipo: "final",
+      de: 27.66,
+      ate: 32.9,
+      kicker: "No dia",
+      antes: "para você ficar mais",
+      gigante: "TRANQUILA",
+      tamanhoGigante: 150,
+      cta: "Manda a data e a cidade no direct",
+      ctaEm: 2.2,
+      logo: true,
+    },
+  ],
+};
+
+// Entrada e ritmo NOVO — IMG_9675, montagem: 0,88–24,15 · 33,12–40,65 (sem a tentativa interrompida).
+export const ED_ENTRADA2: EditorialProps = {
+  fala: "brutos/entrada2/fala-ret.mp4",
+  ini: 0,
+  fimVoz: 30.8,
+  origemPaty: "50% 100%",
+  topoDividida: -330,
+  legenda: LEGENDA_ENTRADA2,
+  cenas: [
+    {
+      tipo: "capa",
+      de: 0,
+      ate: 5.82,
+      titulo: "DECORAÇÃO",
+      tamanhoTitulo: 140,
+      linha: "A mais linda do mundo",
+      italico: "não salva uma entrada confusa.",
+    },
+    {
+      tipo: "apoio",
+      de: 5.82,
+      ate: 8.2,
+      arquivo: `${CJ}altar-decoracao-9600.jpg`,
+      enquadramento: "50% 45%",
+      palavras: [
+        { texto: "INESQUECÍVEL", de: 7.2, ate: 8.2, top: 160, tamanho: 118 },
+      ],
+    },
+    { tipo: "paty", de: 8.2, ate: 9.96, zoom: 1.2 },
+    {
+      tipo: "paty",
+      de: 9.96,
+      ate: 11.19,
+      palavras: [{ texto: "RITMO", de: 10.25, ate: 11.19, top: 110 }],
+    },
+    {
+      tipo: "dividida",
+      de: 11.19,
+      ate: 17.0,
+      apoios: [
+        { arquivo: `${CJ}entrada-9635.mp4`, inicio: 9.0, ate: 12.93 },
+        { arquivo: `${CJ}corredor-9647.mp4`, inicio: 1.0, ate: 14.58 },
+        { arquivo: `${CJ}altar-9636.mp4`, inicio: 2.2, ate: 17.0 },
+      ],
+      lista: {
+        titulo: "O ritmo é:",
+        itens: [
+          { texto: "A entrada no tempo certo", em: 11.25 },
+          { texto: "A música que entra junto", em: 12.95 },
+          { texto: "A pausa antes do sim", em: 14.6 },
+        ],
+      },
+    },
+    {
+      tipo: "paty",
+      de: 17.0,
+      ate: 19.08,
+      zoom: 1.2,
+      palavras: [
+        { texto: "SOZINHO", de: 17.85, ate: 19.08, top: 60, tamanho: 180 },
+      ],
+    },
+    {
+      tipo: "cartao",
+      de: 19.08,
+      ate: 23.27,
+      cartao: { arquivo: `${CJ}equipe-9608.mp4`, inicio: 0.5 },
+    },
+    { tipo: "paty", de: 23.27, ate: 24.67, zoom: 1.2 },
+    { tipo: "paty", de: 24.67, ate: 26.17 },
+    {
+      tipo: "final",
+      de: 26.17,
+      ate: 33.3,
+      kicker: "Bastidores da Impactar",
+      antes: "para que a sua entrada faça",
+      gigante: "SENTIDO",
+      cta: "Vai casar em BH? Chama no direct",
+      ctaEm: 4.0,
       logo: true,
     },
   ],

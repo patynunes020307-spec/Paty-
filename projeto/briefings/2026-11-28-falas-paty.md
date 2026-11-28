@@ -85,3 +85,8 @@
   "Vai casar em BH? Chama no direct") + Logo-original-1.png. EXCEÇÃO ao Guia (logo só na capa), por decisão expressa dela.
   Novos brutos no Drive (lote3): IMG_9676 Cortejo NOVA (com recomeços, 73 s), IMG_9675 Entrada NOVA, IMG_9672 (cortejo 14h40),
   IMG_9606/9607 equipe, IMG_9597 rádios, IMG_9644 pétalas, IMG_9612. Há "PRÉVIAS PRIVADAS" de outra ferramenta na mesma pasta.
+- 28/11 — Paty: "Pode" (montar Cortejo NOVO e Entrada NOVO no estilo editorial).
+  Cortejo NOVO (IMG_9676, com tranças): montagem 3,00–15,75 · 53,15–64,30 · 65,45–71,53 (2ª tentativa; sem recomeços nem "Obrigado"), 30 s de fala.
+  Entrada NOVO (IMG_9675, SEM tranças — sessão das 14h40): 0,88–24,15 · 33,12–40,65 (27,62–30,05 era tentativa interrompida), 30,8 s de fala.
+  Ambas com 1 % de quadros repetidos (fluidas). Final com CTA (ctaEm) + logo; tela final com aproximação lenta.
+  IMG_9612 = equipe em roda alinhando (720p, sem fala da Paty) — b-roll. Gravações de fala: 3 assuntos (não há 4º na pasta).
