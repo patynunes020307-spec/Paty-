@@ -79,6 +79,9 @@ type Cena =
       gigante: string;
       depois?: string;
       tamanhoGigante?: number;
+      /** Chamada para ação + logo original no fim (decisão da Paty, 28/11/2026 — exceção ao Guia). */
+      cta?: string;
+      logo?: boolean;
     };
 
 export type EditorialProps = {
@@ -458,8 +461,58 @@ const CenaFinal: React.FC<{
   const f = useCurrentFrame();
   const a = interpolate(f, [0, 12], [0, 1], { ...clamp, easing: suave });
   const b = interpolate(f, [16, 28], [0, 1], { ...clamp, easing: suave });
+  const ch = interpolate(f, [36, 50], [0, 1], { ...clamp, easing: suave });
+  const fioCta = interpolate(f, [44, 59], [0, 1], { ...clamp, easing: suave });
+  const lg = interpolate(f, [54, 68], [0, 1], { ...clamp, easing: suave });
   return (
     <AbsoluteFill style={{ backgroundColor: COR.fundoClaro }}>
+      {c.cta ? (
+        <div
+          style={{
+            position: "absolute",
+            top: 1150,
+            left: 60,
+            right: 60,
+            textAlign: "center",
+            opacity: ch,
+            transform: `translateY(${(1 - ch) * 22}px)`,
+          }}
+        >
+          <div
+            style={{
+              fontFamily: SANS,
+              fontWeight: 600,
+              fontSize: 38,
+              letterSpacing: 4,
+              textTransform: "uppercase",
+              color: COR.petroleo,
+            }}
+          >
+            {c.cta}
+          </div>
+          <div
+            style={{
+              margin: "18px auto 0",
+              height: 3,
+              width: 380 * fioCta,
+              backgroundColor: COR.nude,
+            }}
+          />
+        </div>
+      ) : null}
+      {c.logo ? (
+        <Img
+          src={staticFile("marca/Logo-original-1.png")}
+          style={{
+            position: "absolute",
+            top: 1290,
+            left: (1080 - 300) / 2,
+            width: 300,
+            opacity: lg,
+            transform: `translateY(${(1 - lg) * 18}px)`,
+          }}
+        />
+      ) : null}
       <div
         style={{
           position: "absolute",
@@ -699,11 +752,13 @@ export const ED_CORTEJO: EditorialProps = {
     {
       tipo: "final",
       de: 25.06,
-      ate: 28.4,
+      ate: 29.8,
       kicker: "No dia",
       antes: "a equipe já sabe",
       gigante: "O QUE FAZER",
       tamanhoGigante: 140,
+      cta: "Manda a data e a cidade no direct",
+      logo: true,
     },
   ],
 };
@@ -879,10 +934,12 @@ export const ED_UNICO: EditorialProps = {
     {
       tipo: "final",
       de: 15.62,
-      ate: 18.6,
+      ate: 20.0,
       kicker: "No dia",
       antes: "você só vive o",
       gigante: "MOMENTO",
+      cta: "Vai casar em BH? Chama no direct",
+      logo: true,
     },
   ],
 };

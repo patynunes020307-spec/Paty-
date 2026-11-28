@@ -80,3 +80,8 @@
   + frase (Cortejo: título no peito, rosto alto). Final tipográfico (fundo claro) mantido — perguntado se troca também.
   Render: 1 quadro picotado no Entrada (1154) → trocado pelo anterior (freezeframes). Varredura: ferramentas/varrer-quadros.py.
   Entregues: editorial-cortejo-v2 · editorial-entrada-v2 · editorial-unico-v3 (+ capas).
+- 28/11 — Paty: "Entrada e ritmo" (decoração mais linda do mundo) EXCLUÍDO ("ficou muito devagar"). Gostou muito do Cortejo e do Seu único;
+  pediu logo da Impactar no finalzinho + chamada para ação. Feito na tela final: CTA Montserrat ("Manda a data e a cidade no direct" /
+  "Vai casar em BH? Chama no direct") + Logo-original-1.png. EXCEÇÃO ao Guia (logo só na capa), por decisão expressa dela.
+  Novos brutos no Drive (lote3): IMG_9676 Cortejo NOVA (com recomeços, 73 s), IMG_9675 Entrada NOVA, IMG_9672 (cortejo 14h40),
+  IMG_9606/9607 equipe, IMG_9597 rádios, IMG_9644 pétalas, IMG_9612. Há "PRÉVIAS PRIVADAS" de outra ferramenta na mesma pasta.
