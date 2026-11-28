@@ -76,3 +76,7 @@
 - 28/11 — Paty: "Crie todos os vídeos" (estilo editorial). src/Editorial.tsx (modelo por dados) substitui EditorialUnico.tsx.
   Entregues: exports/editorial-cortejo-v1.mp4 (27,4 s) · editorial-entrada-v1.mp4 (48,4 s) · editorial-unico-v2.mp4 (18,6 s) + capas.
   Varredura quadro a quadro: só cortes e entrada da capa (sem quadros corrompidos).
+- 28/11 — Paty: "não gostei da capa nude, prefiro a imagem original". Abertura agora = imagem original em tela cheia + título gigante
+  + frase (Cortejo: título no peito, rosto alto). Final tipográfico (fundo claro) mantido — perguntado se troca também.
+  Render: 1 quadro picotado no Entrada (1154) → trocado pelo anterior (freezeframes). Varredura: ferramentas/varrer-quadros.py.
+  Entregues: editorial-cortejo-v2 · editorial-entrada-v2 · editorial-unico-v3 (+ capas).
