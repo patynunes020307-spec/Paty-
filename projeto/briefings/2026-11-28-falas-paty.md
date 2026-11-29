@@ -96,3 +96,6 @@
   conferir após upload: Seu único 16697028 bytes (sha256 ec225f47…), Cortejo 37749843 bytes (sha256 ce91af15…).
   Notion Calendário: cartões novos (não havia cartão dessas peças) — Seu único 4270c576a2f981c0b3f1f3244540137f; Cortejo 4270c576a2f9812fb460fb0f0b52ccc5.
   Pendências: data/horário; crédito das imagens de cerimônia (9635/9636/9647).
+- 29/11 — Paty: "achei todos muito claros, o filtro ficou claro demais". Cor nova (sem clarear): bilateral 6/0,05 · colortemperature 7000 mix 0,3 ·
+  eq contrast 1,08 brightness -0,03 gamma 0,93 sat 1,06 · huesaturation r+m -0,25 (YAVG 160 → 150). Refeitos: editorial-unico-v5 e
+  editorial-cortejo-nova-v2 (+ capas). Aguardando novo ok da Paty antes de trocar no Drive (capas antigas já estão lá).
