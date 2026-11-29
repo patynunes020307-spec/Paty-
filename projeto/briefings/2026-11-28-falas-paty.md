@@ -90,3 +90,9 @@
   Entrada NOVO (IMG_9675, SEM tranças — sessão das 14h40): 0,88–24,15 · 33,12–40,65 (27,62–30,05 era tentativa interrompida), 30,8 s de fala.
   Ambas com 1 % de quadros repetidos (fluidas). Final com CTA (ctaEm) + logo; tela final com aproximação lenta.
   IMG_9612 = equipe em roda alinhando (720p, sem fala da Paty) — b-roll. Gravações de fala: 3 assuntos (não há 4º na pasta).
+- 29/11 — Paty: "Aprovado" (após recomendação: Seu único trabalho + Cortejo NOVO; Entrada NOVO fica em reserva, não vai para Criativos).
+  Drive › Criativos: 2026-11-29_Reel_SeuUnicoTrabalho (18HzqiNtERp2fitteW0aJTz4BfjftAHwV) e 2026-11-29_Reel_Cortejo (1zJSM_7eJmebbyNvEvnuyCYEbtw6c00SL):
+  CAPA.jpg + LEGENDA (Google Doc) subidos. Vídeos _APROVADO.mp4 NÃO subiram (limite 10 MB do conector) → enviados à Paty com o nome exato;
+  conferir após upload: Seu único 16697028 bytes (sha256 ec225f47…), Cortejo 37749843 bytes (sha256 ce91af15…).
+  Notion Calendário: cartões novos (não havia cartão dessas peças) — Seu único 4270c576a2f981c0b3f1f3244540137f; Cortejo 4270c576a2f9812fb460fb0f0b52ccc5.
+  Pendências: data/horário; crédito das imagens de cerimônia (9635/9636/9647).
