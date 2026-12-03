@@ -99,3 +99,7 @@
 - 29/11 — Paty: "achei todos muito claros, o filtro ficou claro demais". Cor nova (sem clarear): bilateral 6/0,05 · colortemperature 7000 mix 0,3 ·
   eq contrast 1,08 brightness -0,03 gamma 0,93 sat 1,06 · huesaturation r+m -0,25 (YAVG 160 → 150). Refeitos: editorial-unico-v5 e
   editorial-cortejo-nova-v2 (+ capas). Aguardando novo ok da Paty antes de trocar no Drive (capas antigas já estão lá).
+- 03/12 — Paty: "salve os vídeos desta conversa no Drive para usarmos". Pasta criada na pasta de trabalho:
+  "EDIÇÕES FINAIS - Reels falados Paty (29-11)" (1JmZlwSHA2c-q4ppNhtbMPFLIOmBNkSCE): 3 capas cor nova subidas.
+  Vídeos NÃO subiram: limite real do conector ≈ 7,5 MB por envio (cópias leves de 9 MB recusadas). Perguntado: Paty sobe os completos
+  (recomendado) ou comprimo para < 7 MB. Entrada NOVO refeito na cor nova: exports/editorial-entrada-nova-v2.mp4 (33,3 s, varredura limpa).
