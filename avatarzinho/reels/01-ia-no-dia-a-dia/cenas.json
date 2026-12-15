@@ -1,0 +1,23 @@
+{
+  "header": {"tag": "// minha rotina com IA"},
+  "cenas": [
+    {"titulo": "Eu uso *IA* | todo dia", "poses": [1, 3],
+     "card": {"tipo": "chip", "txt": "pra tirar o trabalho chato da cabeça"}},
+    {"em": "Quando", "titulo": "Mensagem | *difícil*", "poses": [1, 2],
+     "card": {"tipo": "chat", "nome": "IA", "msgs": [
+        {"de": "eu", "txt": "Me ajuda a responder isso com firmeza", "em": "peço"},
+        {"txt": "Pronto: curto, firme e educado ✓", "em": "firme"}]}},
+    {"em": "Antes", "titulo": "Antes de um | *evento*", "poses": [2, 1],
+     "card": {"tipo": "lista", "titulo": "A IA monta comigo", "itens": [
+        {"txt": "Checklist do dia", "em": "checklist"},
+        {"txt": "Roteiro do dia", "em": "roteiro"},
+        {"txt": "Eu só confiro o que falta", "em": "confiro"}]}},
+    {"em": "E quando", "titulo": "Ideia nova? | *Ponto fraco*", "poses": [3], "fundo": "vermelho", "expressao": "serio",
+     "card": {"tipo": "janela", "titulo": "IA", "escura": true, "digita": "> acha o ponto fraco dessa ideia", "em": "ponto",
+              "linhas": [{"txt": "✓ antes de gastar dinheiro", "em": "dinheiro"}]}},
+    {"em": "Inclusive", "titulo": "Esse vídeo: | *sem* gravar", "poses": [4, 1],
+     "card": {"tipo": "chip", "txt": "feito com IA, sem câmera"}},
+    {"em": "Quer", "titulo": "Comenta | *IA*", "poses": [2],
+     "card": {"tipo": "comentario", "palavra": "IA", "em": "palavra", "chip": {"txt": "te mando o passo a passo", "em": "passo"}}}
+  ]
+}
