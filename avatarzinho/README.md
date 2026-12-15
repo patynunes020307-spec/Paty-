@@ -30,5 +30,6 @@ A chave da Inworld fica como credencial de rede do ambiente (api.inworld.ai, tip
 os scripts precisam de um valor qualquer em `INWORLD_API_KEY` no `~/.reel-mascote/.env`, que o proxy substitui.
 Voz clonada da Vivi na Inworld (15/12/2026, com autorização dela, confirmada pela Paty): `jolly-rose-3932__vivi_-_impactar`.
 Fonte: áudio de WhatsApp de 29/09/2026 (fala com casal sobre fornecedores, primeiros 30 s); o áudio não está no git.
-Uso em conteúdo da Impactar depende de registro no Guia de Publicações (até 15/12 o Guia só cita a voz clonada da Paty).
+Uso aprovado pela Paty em 15/12/2026 e registrado no Guia de Publicações (mesmas condições da voz da Paty, peça a peça).
+Pronúncia: nos roteiros, escrever o nome como "Viví" (com acento); escrito "Vivi" a voz fala "Vive". Testado e aprovado pela Paty em 15/12/2026.
 Ao chamar a CTA, escrever "Comenta a palavra IA" (sem "a palavra", a voz junta e sai "comenta aí a").
