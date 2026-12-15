@@ -49,9 +49,15 @@ if (String(config.status ?? "").startsWith("RASCUNHO")) {
   );
   process.exit(1);
 }
-const legendas = JSON.parse(
-  readFileSync(path.join(RAIZ, "public", config.legendas), "utf8"),
-);
+// legendas por arquivo (o trecho pode apontar para outro clipe/legenda)
+const cacheLegendas = {};
+const legendasDe = (t) => {
+  const arq = t.legendas ?? config.legendas;
+  cacheLegendas[arq] ??= JSON.parse(
+    readFileSync(path.join(RAIZ, "public", arq), "utf8"),
+  );
+  return cacheLegendas[arq];
+};
 
 const base = RODADA ? `${slug}-${RODADA}` : slug;
 const exports = path.join(RAIZ, "exports");
@@ -96,8 +102,8 @@ const esperadoDe = (trechos, limiteS) => {
   let decorrido = 0;
   const saida = [];
   for (const t of trechos) {
-    for (const c of legendas) {
-      if (c.startMs >= t.inicio * 1000 - 50 && c.endMs <= t.fim * 1000 + 50) {
+    for (const c of legendasDe(t)) {
+      if (c.startMs >= t.inicio * 1000 - 50 && c.startMs < t.fim * 1000 - 80) {
         const naSaida = decorrido + (c.startMs / 1000 - t.inicio);
         if (limiteS === undefined || naSaida < limiteS) saida.push(c.text);
       }

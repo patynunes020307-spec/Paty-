@@ -1,0 +1,128 @@
+[
+  {
+    "text": "É",
+    "startMs": 40,
+    "endMs": 360,
+    "timestampMs": 100,
+    "confidence": 0.751494
+  },
+  {
+    "text": " pra",
+    "startMs": 360,
+    "endMs": 480,
+    "timestampMs": 420,
+    "confidence": 0.575817
+  },
+  {
+    "text": " isso",
+    "startMs": 420,
+    "endMs": 600,
+    "timestampMs": 480,
+    "confidence": 0.994461
+  },
+  {
+    "text": " que",
+    "startMs": 600,
+    "endMs": 720,
+    "timestampMs": 660,
+    "confidence": 0.990125
+  },
+  {
+    "text": " a",
+    "startMs": 680,
+    "endMs": 840,
+    "timestampMs": 740,
+    "confidence": 0.979671
+  },
+  {
+    "text": " gente",
+    "startMs": 840,
+    "endMs": 1060,
+    "timestampMs": 900,
+    "confidence": 0.997255
+  },
+  {
+    "text": " está",
+    "startMs": 1060,
+    "endMs": 1380,
+    "timestampMs": 1120,
+    "confidence": 0.924905
+  },
+  {
+    "text": " lá,",
+    "startMs": 1380,
+    "endMs": 1760,
+    "timestampMs": 1440,
+    "confidence": 0.974923
+  },
+  {
+    "text": " pra",
+    "startMs": 1760,
+    "endMs": 2020,
+    "timestampMs": 1820,
+    "confidence": 0.584959
+  },
+  {
+    "text": " vocês",
+    "startMs": 2020,
+    "endMs": 2360,
+    "timestampMs": 2080,
+    "confidence": 0.99455
+  },
+  {
+    "text": " viverem",
+    "startMs": 2360,
+    "endMs": 2680,
+    "timestampMs": 2420,
+    "confidence": 0.657894
+  },
+  {
+    "text": " o",
+    "startMs": 2680,
+    "endMs": 3040,
+    "timestampMs": 2740,
+    "confidence": 0.791451
+  },
+  {
+    "text": " momento,",
+    "startMs": 3040,
+    "endMs": 3320,
+    "timestampMs": 3100,
+    "confidence": 0.992173
+  },
+  {
+    "text": " a",
+    "startMs": 3320,
+    "endMs": 3500,
+    "timestampMs": 3380,
+    "confidence": 0.824189
+  },
+  {
+    "text": " gente",
+    "startMs": 3500,
+    "endMs": 3840,
+    "timestampMs": 3560,
+    "confidence": 0.994431
+  },
+  {
+    "text": " cuidar",
+    "startMs": 3840,
+    "endMs": 4080,
+    "timestampMs": 3900,
+    "confidence": 0.967865
+  },
+  {
+    "text": " dos",
+    "startMs": 4080,
+    "endMs": 4280,
+    "timestampMs": 4140,
+    "confidence": 0.985847
+  },
+  {
+    "text": " imprevistos.",
+    "startMs": 4280,
+    "endMs": 5160,
+    "timestampMs": 4340,
+    "confidence": 0.977179
+  }
+]

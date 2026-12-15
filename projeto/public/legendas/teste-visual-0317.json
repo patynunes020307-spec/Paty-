@@ -1,0 +1,65 @@
+[
+  {
+    "text": "A",
+    "startMs": 140,
+    "endMs": 500,
+    "timestampMs": 200,
+    "confidence": 0.782683
+  },
+  {
+    "text": " verdade",
+    "startMs": 740,
+    "endMs": 1100,
+    "timestampMs": 800,
+    "confidence": 0.998881
+  },
+  {
+    "text": " é",
+    "startMs": 1220,
+    "endMs": 1360,
+    "timestampMs": 1280,
+    "confidence": 0.976595
+  },
+  {
+    "text": " que",
+    "startMs": 1360,
+    "endMs": 1500,
+    "timestampMs": 1420,
+    "confidence": 0.996352
+  },
+  {
+    "text": " imprevisto",
+    "startMs": 1500,
+    "endMs": 2100,
+    "timestampMs": 1560,
+    "confidence": 0.746562
+  },
+  {
+    "text": " acontece",
+    "startMs": 2480,
+    "endMs": 2840,
+    "timestampMs": 2540,
+    "confidence": 0.939703
+  },
+  {
+    "text": " chuva",
+    "startMs": 3260,
+    "endMs": 4020,
+    "timestampMs": 3320,
+    "confidence": 0.496682
+  },
+  {
+    "text": " atrás",
+    "startMs": 4280,
+    "endMs": 4640,
+    "timestampMs": 4340,
+    "confidence": 0.678571
+  },
+  {
+    "text": " atrasos.",
+    "startMs": 4660,
+    "endMs": 5380,
+    "timestampMs": 4720,
+    "confidence": 0.291642
+  }
+]

@@ -1,0 +1,156 @@
+[
+  {
+    "text": "É",
+    "startMs": 360,
+    "endMs": 700,
+    "timestampMs": 420,
+    "confidence": 0.726501
+  },
+  {
+    "text": " pra",
+    "startMs": 700,
+    "endMs": 820,
+    "timestampMs": 760,
+    "confidence": 0.685789
+  },
+  {
+    "text": " isso",
+    "startMs": 780,
+    "endMs": 920,
+    "timestampMs": 840,
+    "confidence": 0.990242
+  },
+  {
+    "text": " que",
+    "startMs": 920,
+    "endMs": 1040,
+    "timestampMs": 980,
+    "confidence": 0.990771
+  },
+  {
+    "text": " a",
+    "startMs": 1000,
+    "endMs": 1180,
+    "timestampMs": 1060,
+    "confidence": 0.97145
+  },
+  {
+    "text": " gente",
+    "startMs": 1180,
+    "endMs": 1400,
+    "timestampMs": 1240,
+    "confidence": 0.999009
+  },
+  {
+    "text": " está",
+    "startMs": 1400,
+    "endMs": 1520,
+    "timestampMs": 1460,
+    "confidence": 0.872229
+  },
+  {
+    "text": " lá,",
+    "startMs": 1520,
+    "endMs": 1680,
+    "timestampMs": 1580,
+    "confidence": 0.994135
+  },
+  {
+    "text": " é",
+    "startMs": 1680,
+    "endMs": 1800,
+    "timestampMs": 1740,
+    "confidence": 0.65541
+  },
+  {
+    "text": " pra",
+    "startMs": 1800,
+    "endMs": 2020,
+    "timestampMs": 1860,
+    "confidence": 0.83153
+  },
+  {
+    "text": " vocês",
+    "startMs": 2020,
+    "endMs": 2200,
+    "timestampMs": 2080,
+    "confidence": 0.986741
+  },
+  {
+    "text": " viverem",
+    "startMs": 2200,
+    "endMs": 2480,
+    "timestampMs": 2260,
+    "confidence": 0.801329
+  },
+  {
+    "text": " o",
+    "startMs": 2480,
+    "endMs": 2780,
+    "timestampMs": 2540,
+    "confidence": 0.683833
+  },
+  {
+    "text": " momento,",
+    "startMs": 2780,
+    "endMs": 3180,
+    "timestampMs": 2840,
+    "confidence": 0.984404
+  },
+  {
+    "text": " o",
+    "startMs": 3180,
+    "endMs": 3300,
+    "timestampMs": 3240,
+    "confidence": 0.967482
+  },
+  {
+    "text": " dia,",
+    "startMs": 3300,
+    "endMs": 3580,
+    "timestampMs": 3360,
+    "confidence": 0.995987
+  },
+  {
+    "text": " e",
+    "startMs": 3580,
+    "endMs": 3700,
+    "timestampMs": 3640,
+    "confidence": 0.833009
+  },
+  {
+    "text": " a",
+    "startMs": 3640,
+    "endMs": 3760,
+    "timestampMs": 3700,
+    "confidence": 0.993481
+  },
+  {
+    "text": " gente",
+    "startMs": 3760,
+    "endMs": 3980,
+    "timestampMs": 3820,
+    "confidence": 0.990121
+  },
+  {
+    "text": " cuidar",
+    "startMs": 3980,
+    "endMs": 4120,
+    "timestampMs": 4040,
+    "confidence": 0.848148
+  },
+  {
+    "text": " do",
+    "startMs": 4120,
+    "endMs": 4480,
+    "timestampMs": 4180,
+    "confidence": 0.969287
+  },
+  {
+    "text": " resto.",
+    "startMs": 4520,
+    "endMs": 5000,
+    "timestampMs": 4580,
+    "confidence": 0.99819
+  }
+]

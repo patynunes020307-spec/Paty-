@@ -1,0 +1,163 @@
+[
+  {
+    "text": "A",
+    "startMs": 1420,
+    "endMs": 1780,
+    "timestampMs": 1480,
+    "confidence": 0.753136
+  },
+  {
+    "text": " pergunta",
+    "startMs": 1780,
+    "endMs": 2040,
+    "timestampMs": 1840,
+    "confidence": 0.989179
+  },
+  {
+    "text": " que",
+    "startMs": 2040,
+    "endMs": 2240,
+    "timestampMs": 2100,
+    "confidence": 0.974624
+  },
+  {
+    "text": " toda",
+    "startMs": 2240,
+    "endMs": 2380,
+    "timestampMs": 2300,
+    "confidence": 0.980488
+  },
+  {
+    "text": " noiva",
+    "startMs": 2380,
+    "endMs": 2800,
+    "timestampMs": 2440,
+    "confidence": 0.947245
+  },
+  {
+    "text": " faz",
+    "startMs": 2800,
+    "endMs": 3100,
+    "timestampMs": 2860,
+    "confidence": 0.905449
+  },
+  {
+    "text": " pra",
+    "startMs": 3100,
+    "endMs": 3460,
+    "timestampMs": 3160,
+    "confidence": 0.623282
+  },
+  {
+    "text": " gente,",
+    "startMs": 3480,
+    "endMs": 3860,
+    "timestampMs": 3540,
+    "confidence": 0.960794
+  },
+  {
+    "text": " na",
+    "startMs": 3860,
+    "endMs": 4140,
+    "timestampMs": 3920,
+    "confidence": 0.873181
+  },
+  {
+    "text": " primeira",
+    "startMs": 4140,
+    "endMs": 4500,
+    "timestampMs": 4200,
+    "confidence": 0.973708
+  },
+  {
+    "text": " conversa,",
+    "startMs": 4580,
+    "endMs": 5320,
+    "timestampMs": 4640,
+    "confidence": 0.669177
+  },
+  {
+    "text": " e",
+    "startMs": 5320,
+    "endMs": 5440,
+    "timestampMs": 5380,
+    "confidence": 0.279907
+  },
+  {
+    "text": " se",
+    "startMs": 5400,
+    "endMs": 5560,
+    "timestampMs": 5460,
+    "confidence": 0.976774
+  },
+  {
+    "text": " der",
+    "startMs": 5560,
+    "endMs": 5880,
+    "timestampMs": 5620,
+    "confidence": 0.265817
+  },
+  {
+    "text": " alguma",
+    "startMs": 5880,
+    "endMs": 6100,
+    "timestampMs": 5940,
+    "confidence": 0.952416
+  },
+  {
+    "text": " coisa",
+    "startMs": 6100,
+    "endMs": 6360,
+    "timestampMs": 6160,
+    "confidence": 0.982422
+  },
+  {
+    "text": " errada?",
+    "startMs": 6360,
+    "endMs": 6580,
+    "timestampMs": 6420,
+    "confidence": 0.729591
+  },
+  {
+    "text": " O",
+    "startMs": 6580,
+    "endMs": 6700,
+    "timestampMs": 6640,
+    "confidence": 0.885703
+  },
+  {
+    "text": " que",
+    "startMs": 6680,
+    "endMs": 6800,
+    "timestampMs": 6740,
+    "confidence": 0.96363
+  },
+  {
+    "text": " a",
+    "startMs": 6780,
+    "endMs": 6900,
+    "timestampMs": 6840,
+    "confidence": 0.749886
+  },
+  {
+    "text": " gente",
+    "startMs": 6900,
+    "endMs": 7080,
+    "timestampMs": 6960,
+    "confidence": 0.999417
+  },
+  {
+    "text": " vai",
+    "startMs": 7080,
+    "endMs": 7440,
+    "timestampMs": 7140,
+    "confidence": 0.994177
+  },
+  {
+    "text": " fazer?",
+    "startMs": 7440,
+    "endMs": 7800,
+    "timestampMs": 7500,
+    "confidence": 0.998247
+  }
+]

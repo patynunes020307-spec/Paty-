@@ -59,5 +59,46 @@ export const transcrever = async (
     tokenLevelTimestamps: true,
     language: "pt",
   });
-  return toCaptions({ whisperCppOutput: saida }).captions;
+  return juntarPalavras(toCaptions({ whisperCppOutput: saida }).captions);
+};
+
+// O whisper.cpp devolve pedaços de palavra ("no" + "iva"): junta tudo o que não
+// começa com espaço na palavra anterior e descarta marcações como "[silêncio]".
+// Tempos: usa o alinhamento DTW (timestampMs), bem mais preciso que os offsets,
+// que chegam a errar 1 s. Cada palavra vai do seu DTW até o DTW da seguinte.
+const juntarPalavras = (tokens) => {
+  const palavras = [];
+  let entreColchetes = false;
+  for (const t of tokens) {
+    const texto = t.text;
+    if (texto.trim().startsWith("[")) entreColchetes = true;
+    if (entreColchetes) {
+      if (texto.includes("]")) entreColchetes = false;
+      continue;
+    }
+    const anterior = palavras.at(-1);
+    if (anterior && !/^\s/.test(texto)) {
+      anterior.text += texto;
+      anterior.fimDtw = t.timestampMs ?? anterior.fimDtw;
+    } else {
+      palavras.push({ ...t, fimDtw: t.timestampMs });
+    }
+  }
+  const validas = palavras.filter((p) => p.text.trim() !== "");
+  return validas.map((p, i) => {
+    if (p.timestampMs === null) return p;
+    const inicio = Math.max(0, p.timestampMs - 60);
+    const proxima = validas[i + 1]?.timestampMs;
+    const fim = Math.min(
+      proxima ? proxima - 60 : Infinity,
+      (p.fimDtw ?? p.timestampMs) + 300,
+    );
+    return {
+      text: p.text,
+      startMs: inicio,
+      endMs: Math.max(fim, inicio + 120),
+      timestampMs: p.timestampMs,
+      confidence: p.confidence,
+    };
+  });
 };

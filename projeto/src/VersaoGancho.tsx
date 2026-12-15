@@ -25,7 +25,14 @@ import { COR } from "./marca";
 
 export const FPS = 30;
 
-type Trecho = { inicio: number; fim: number; texto?: string };
+// arquivo/legendas no trecho substituem os padrões (Reel gravado em vários clipes)
+type Trecho = {
+  inicio: number;
+  fim: number;
+  texto?: string;
+  arquivo?: string;
+  legendas?: string;
+};
 
 export type VersaoGanchoProps = {
   arquivo: string; // em public/
@@ -35,7 +42,7 @@ export type VersaoGanchoProps = {
   ganchos: Trecho[];
   corpo: Trecho[];
   versao: number; // 1 = primeiro gancho
-  captions?: Caption[]; // preenchido pelo calculateMetadata
+  captions?: Record<string, Caption[]>; // por arquivo de legendas; preenchido pelo calculateMetadata
 };
 
 const quadros = (t: Trecho) => Math.round((t.fim - t.inicio) * FPS);
@@ -48,10 +55,18 @@ export const trechosDaVersao = (p: VersaoGanchoProps) => [
 export const calcularVersao: CalculateMetadataFunction<
   VersaoGanchoProps
 > = async ({ props }) => {
-  const captions: Caption[] = props.legendas
-    ? await fetch(staticFile(props.legendas)).then((r) => r.json())
-    : [];
   const trechos = trechosDaVersao(props).filter(Boolean);
+  const arquivos = [
+    ...new Set(trechos.map((t) => t.legendas ?? props.legendas)),
+  ].filter(Boolean);
+  const captions: Record<string, Caption[]> = Object.fromEntries(
+    await Promise.all(
+      arquivos.map(async (a) => [
+        a,
+        await fetch(staticFile(a)).then((r) => r.json()),
+      ]),
+    ),
+  );
   return {
     durationInFrames: Math.max(
       1,
@@ -84,7 +99,7 @@ const Legenda: React.FC<{
     .filter(
       (c) =>
         c.startMs >= trecho.inicio * 1000 - 50 &&
-        c.endMs <= trecho.fim * 1000 + 50,
+        c.startMs < trecho.fim * 1000 - 80,
     )
     .map((c) => ({
       ...c,
@@ -118,7 +133,7 @@ const Legenda: React.FC<{
         position: "absolute",
         left: 90,
         right: 90,
-        bottom: 560,
+        bottom: 400,
         textAlign: "center",
         opacity: entrada,
         translate: `0px ${interpolate(entrada, [0, 1], [12, 0])}px`,
@@ -154,7 +169,10 @@ export const VersaoGancho: React.FC<VersaoGanchoProps> = (props) => {
     trechos.slice(0, i).reduce((t, c) => t + quadros(c), 0),
   );
 
-  if (!props.arquivo || trechos.length === 0) {
+  if (
+    trechos.length === 0 ||
+    !trechos.every((t) => t.arquivo ?? props.arquivo)
+  ) {
     return (
       <AbsoluteFill
         style={{
@@ -193,7 +211,7 @@ export const VersaoGancho: React.FC<VersaoGanchoProps> = (props) => {
             premountFor={fps}
           >
             <Video
-              src={staticFile(props.arquivo)}
+              src={staticFile(t.arquivo ?? props.arquivo)}
               trimBefore={Math.round(t.inicio * fps)}
               volume={volume}
               objectFit="cover"
@@ -209,11 +227,11 @@ export const VersaoGancho: React.FC<VersaoGanchoProps> = (props) => {
             {/* Degradê petróleo só na base, para leitura da legenda */}
             <AbsoluteFill
               style={{
-                background: `linear-gradient(to top, ${COR.petroleoEscuro}cc 0%, ${COR.petroleoEscuro}00 45%)`,
+                background: `linear-gradient(to top, ${COR.petroleoEscuro}e6 0%, ${COR.petroleoEscuro}99 22%, ${COR.petroleoEscuro}00 48%)`,
               }}
             />
             <Legenda
-              captions={props.captions ?? []}
+              captions={props.captions?.[t.legendas ?? props.legendas] ?? []}
               trecho={t}
               palavrasChave={props.palavrasChave}
             />

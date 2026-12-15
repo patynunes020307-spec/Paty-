@@ -1,0 +1,93 @@
+[
+  {
+    "text": "É",
+    "startMs": 320,
+    "endMs": 640,
+    "timestampMs": 380,
+    "confidence": 0.710459
+  },
+  {
+    "text": " pra",
+    "startMs": 640,
+    "endMs": 760,
+    "timestampMs": 700,
+    "confidence": 0.693691
+  },
+  {
+    "text": " isso",
+    "startMs": 760,
+    "endMs": 920,
+    "timestampMs": 820,
+    "confidence": 0.994888
+  },
+  {
+    "text": " que",
+    "startMs": 920,
+    "endMs": 1040,
+    "timestampMs": 980,
+    "confidence": 0.989666
+  },
+  {
+    "text": " a",
+    "startMs": 980,
+    "endMs": 1180,
+    "timestampMs": 1040,
+    "confidence": 0.979968
+  },
+  {
+    "text": " gente",
+    "startMs": 1180,
+    "endMs": 1400,
+    "timestampMs": 1240,
+    "confidence": 0.999455
+  },
+  {
+    "text": " está",
+    "startMs": 1400,
+    "endMs": 1580,
+    "timestampMs": 1460,
+    "confidence": 0.523261
+  },
+  {
+    "text": " lá,",
+    "startMs": 1580,
+    "endMs": 1800,
+    "timestampMs": 1640,
+    "confidence": 0.991639
+  },
+  {
+    "text": " pra",
+    "startMs": 1800,
+    "endMs": 2120,
+    "timestampMs": 1860,
+    "confidence": 0.759587
+  },
+  {
+    "text": " vocês",
+    "startMs": 2120,
+    "endMs": 2480,
+    "timestampMs": 2180,
+    "confidence": 0.99744
+  },
+  {
+    "text": " viverem",
+    "startMs": 2480,
+    "endMs": 2840,
+    "timestampMs": 2540,
+    "confidence": 0.832394
+  },
+  {
+    "text": " o",
+    "startMs": 2840,
+    "endMs": 3200,
+    "timestampMs": 2900,
+    "confidence": 0.959843
+  },
+  {
+    "text": " movimento.",
+    "startMs": 3420,
+    "endMs": 3820,
+    "timestampMs": 3480,
+    "confidence": 0.970354
+  }
+]

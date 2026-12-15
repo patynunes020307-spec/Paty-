@@ -1,0 +1,156 @@
+[
+  {
+    "text": "A",
+    "startMs": 300,
+    "endMs": 660,
+    "timestampMs": 360,
+    "confidence": 0.771301
+  },
+  {
+    "text": " diferença",
+    "startMs": 720,
+    "endMs": 920,
+    "timestampMs": 780,
+    "confidence": 0.99704
+  },
+  {
+    "text": " é",
+    "startMs": 920,
+    "endMs": 1040,
+    "timestampMs": 980,
+    "confidence": 0.988267
+  },
+  {
+    "text": " que",
+    "startMs": 960,
+    "endMs": 1220,
+    "timestampMs": 1020,
+    "confidence": 0.986639
+  },
+  {
+    "text": " quando",
+    "startMs": 1220,
+    "endMs": 1480,
+    "timestampMs": 1280,
+    "confidence": 0.875412
+  },
+  {
+    "text": " você",
+    "startMs": 1480,
+    "endMs": 1600,
+    "timestampMs": 1540,
+    "confidence": 0.988455
+  },
+  {
+    "text": " tem",
+    "startMs": 1600,
+    "endMs": 1840,
+    "timestampMs": 1660,
+    "confidence": 0.985019
+  },
+  {
+    "text": " uma",
+    "startMs": 1840,
+    "endMs": 2180,
+    "timestampMs": 1900,
+    "confidence": 0.967024
+  },
+  {
+    "text": " equipe,",
+    "startMs": 2180,
+    "endMs": 2800,
+    "timestampMs": 2240,
+    "confidence": 0.965127
+  },
+  {
+    "text": " o",
+    "startMs": 2800,
+    "endMs": 2980,
+    "timestampMs": 2860,
+    "confidence": 0.805451
+  },
+  {
+    "text": " imprevisto",
+    "startMs": 2980,
+    "endMs": 3680,
+    "timestampMs": 3040,
+    "confidence": 0.983086
+  },
+  {
+    "text": " acontece",
+    "startMs": 3820,
+    "endMs": 4120,
+    "timestampMs": 3880,
+    "confidence": 0.994991
+  },
+  {
+    "text": " e",
+    "startMs": 4120,
+    "endMs": 4240,
+    "timestampMs": 4180,
+    "confidence": 0.562286
+  },
+  {
+    "text": " você",
+    "startMs": 4160,
+    "endMs": 4360,
+    "timestampMs": 4220,
+    "confidence": 0.989393
+  },
+  {
+    "text": " nem",
+    "startMs": 4360,
+    "endMs": 4580,
+    "timestampMs": 4420,
+    "confidence": 0.954735
+  },
+  {
+    "text": " fica",
+    "startMs": 4580,
+    "endMs": 4940,
+    "timestampMs": 4640,
+    "confidence": 0.964262
+  },
+  {
+    "text": " sabendo",
+    "startMs": 5020,
+    "endMs": 5380,
+    "timestampMs": 5080,
+    "confidence": 0.974747
+  },
+  {
+    "text": " e",
+    "startMs": 5380,
+    "endMs": 5600,
+    "timestampMs": 5440,
+    "confidence": 0.208779
+  },
+  {
+    "text": " ela",
+    "startMs": 5600,
+    "endMs": 5960,
+    "timestampMs": 5660,
+    "confidence": 0.961361
+  },
+  {
+    "text": " resolve",
+    "startMs": 5960,
+    "endMs": 6160,
+    "timestampMs": 6020,
+    "confidence": 0.945077
+  },
+  {
+    "text": " por",
+    "startMs": 6160,
+    "endMs": 6420,
+    "timestampMs": 6220,
+    "confidence": 0.969594
+  },
+  {
+    "text": " você.",
+    "startMs": 6420,
+    "endMs": 6780,
+    "timestampMs": 6480,
+    "confidence": 0.996683
+  }
+]
