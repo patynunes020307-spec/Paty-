@@ -4,6 +4,7 @@ import {
   AbsoluteFill,
   CalculateMetadataFunction,
   Easing,
+  Img,
   interpolate,
   Sequence,
   staticFile,
@@ -37,6 +38,22 @@ type Trecho = {
   // em px, para o texto do terço de baixo não cobrir o rosto
   zoom?: number;
   subir?: number;
+  palavra?: Palavra;
+};
+
+// Palavra gigante ATRÁS da pessoa (Guia 2B: "palavra gigante" / texto animado,
+// um efeito principal por Reel). de/ate em segundos DO ARQUIVO do trecho, para a
+// mesma palavra atravessar um corte seco dentro do mesmo clipe. O recorte da pessoa
+// vem de scripts/recortar-pessoa.py (rotoscopia local): <recorte>/<n>.jpg = quadro
+// inteiro e <n>.webp = só a pessoa, n = quadro do arquivo a 30 fps.
+type Palavra = {
+  texto: string;
+  de: number;
+  ate: number;
+  recorte: string; // pasta em public/
+  topo: number; // px do topo da tela até o topo da palavra
+  tamanho: number; // px
+  cor?: string; // padrão: petróleo (contrasta com céu/parede clara atrás da pessoa)
 };
 
 // Bloco de texto do Guia (seção 11): fio nude + etiqueta Montserrat maiúscula,
@@ -102,7 +119,8 @@ const Legenda: React.FC<{
   trecho: Trecho;
   palavrasChave: string[];
   ocultarApos?: number; // quadro a partir do qual some (frase final na tela)
-}> = ({ captions, trecho, palavrasChave, ocultarApos }) => {
+  ocultarEntre?: [number, number]; // quadros em que some (palavra gigante na tela)
+}> = ({ captions, trecho, palavrasChave, ocultarApos, ocultarEntre }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const chaves = new Set(palavrasChave.map(normalizar));
@@ -132,7 +150,11 @@ const Legenda: React.FC<{
       agoraMs >= p.startMs &&
       agoraMs < (pages[i + 1]?.startMs ?? p.startMs + p.durationMs + 400),
   );
-  if (!pagina || (ocultarApos !== undefined && frame >= ocultarApos))
+  if (
+    !pagina ||
+    (ocultarApos !== undefined && frame >= ocultarApos) ||
+    (ocultarEntre && frame >= ocultarEntre[0] && frame < ocultarEntre[1])
+  )
     return <div style={{ height: 62 }} />;
 
   return (
@@ -262,6 +284,70 @@ const BlocoTitulo: React.FC<{
   );
 };
 
+// Camadas: quadro inteiro (fundo) → palavra → pessoa recortada (frente).
+// Fundo e frente saem do MESMO quadro decodificado, então o recorte nunca "escorrega".
+// Entrada: fade + subida de 24 px em 0,45 s; saída: fade de 0,3 s (Guia 2B).
+const PalavraAtras: React.FC<{
+  palavra: Palavra;
+  trecho: Trecho;
+  estiloImagem: React.CSSProperties;
+}> = ({ palavra, trecho, estiloImagem }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const seg = trecho.inicio + frame / fps; // tempo no arquivo
+  if (seg < palavra.de || seg >= palavra.ate) return null;
+  const n = Math.round(seg * fps);
+  const desde = seg - palavra.de;
+  const ate = palavra.ate - seg;
+  const imagem: React.CSSProperties = {
+    position: "absolute",
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+    ...estiloImagem,
+  };
+  return (
+    <AbsoluteFill>
+      <Img src={staticFile(`${palavra.recorte}/${n}.jpg`)} style={imagem} />
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          top: palavra.topo,
+          textAlign: "center",
+          fontFamily: serif,
+          fontWeight: 700,
+          fontSize: palavra.tamanho,
+          lineHeight: 1,
+          letterSpacing: -2,
+          color: palavra.cor ?? COR.petroleo,
+          whiteSpace: "nowrap",
+          opacity: Math.min(
+            interpolate(desde, [0, 0.45], [0, 1], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+              easing: Easing.bezier(0.16, 1, 0.3, 1),
+            }),
+            interpolate(ate, [0, 0.3], [0, 1], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            }),
+          ),
+          translate: interpolate(desde, [0, 0.45], ["0px 24px", "0px 0px"], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+            easing: Easing.bezier(0.16, 1, 0.3, 1),
+          }),
+        }}
+      >
+        {palavra.texto}
+      </div>
+      <Img src={staticFile(`${palavra.recorte}/${n}.webp`)} style={imagem} />
+    </AbsoluteFill>
+  );
+};
+
 export const VersaoGancho: React.FC<VersaoGanchoProps> = (props) => {
   const { fps } = useVideoConfig();
   const trechos = trechosDaVersao(props).filter(Boolean);
@@ -326,6 +412,17 @@ export const VersaoGancho: React.FC<VersaoGanchoProps> = (props) => {
                 translate: `0px ${-(t.subir ?? 0)}px`,
               }}
             />
+            {t.palavra ? (
+              <PalavraAtras
+                palavra={t.palavra}
+                trecho={t}
+                estiloImagem={{
+                  objectPosition: props.enquadramento,
+                  scale: t.zoom ?? (i % 2 === 0 ? 1 : 1.08),
+                  translate: `0px ${-(t.subir ?? 0)}px`,
+                }}
+              />
+            ) : null}
             {/* Degradê petróleo em faixa pequena e discreta na base (Guia 15/12/2026:
                 gradiente pesado proibido; no Reel falado, mais leve e rosto limpo) */}
             <AbsoluteFill
@@ -363,6 +460,14 @@ export const VersaoGancho: React.FC<VersaoGanchoProps> = (props) => {
                 ocultarApos={
                   i === trechos.length - 1 && props.final
                     ? dur - Math.round(props.final.segundos * fps)
+                    : undefined
+                }
+                ocultarEntre={
+                  t.palavra
+                    ? [
+                        Math.round((t.palavra.de - t.inicio) * fps),
+                        Math.round((t.palavra.ate - t.inicio) * fps),
+                      ]
                     : undefined
                 }
               />
