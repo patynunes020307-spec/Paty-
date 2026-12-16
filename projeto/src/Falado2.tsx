@@ -54,7 +54,7 @@ const C01: Config = {
   paty: P + "paty01.mp4",
   segs: SEGS_01,
   words: WORDS_01,
-  gancho: { l1: "QUEM PAGA O LANCHE", l2: "dos fornecedores?", ate: 44.6 },
+  gancho: { l1: "OBRIGAÇÃO OU", l2: "responsabilidade?", ate: 44.6 },
   broll: [
     { de: 53.2, ate: 56.6, video: P + "b8104.mp4", inicio: 0 }, // "quem trabalha muitas horas no seu casamento"
     { de: 71.4, ate: 74.2, video: P + "b8023.mp4", inicio: 0.5 }, // "o bufê fornece a refeição da equipe"
@@ -621,7 +621,9 @@ export const CapaFaladoN: React.FC<{
   l1: string;
   l2: string;
   topo?: boolean;
-}> = ({ video, inicio, l1, l2, topo }) => (
+  tam?: number;
+  tam2?: number;
+}> = ({ video, inicio, l1, l2, topo, tam = 150, tam2 }) => (
   <AbsoluteFill style={{ backgroundColor: COR.petroleoEscuro }}>
     <Video
       src={staticFile(CONFIGS[video].paty)}
@@ -651,11 +653,11 @@ export const CapaFaladoN: React.FC<{
         position: "absolute",
         left: 40,
         right: 40,
-        ...(topo ? { top: 250 } : { bottom: 430 }),
+        ...(topo ? { top: 330 } : { bottom: 430 }),
         textAlign: "center",
         fontFamily: serif,
         fontWeight: 600,
-        fontSize: 150,
+        fontSize: tam,
         lineHeight: 0.92,
         letterSpacing: 2,
         color: COR.fundoClaro,
@@ -664,7 +666,11 @@ export const CapaFaladoN: React.FC<{
     >
       {l1}
       <br />
-      <span style={{ fontStyle: "italic", color: COR.nude }}>{l2}</span>
+      <span
+        style={{ fontStyle: "italic", color: COR.nude, fontSize: tam2 ?? tam }}
+      >
+        {l2}
+      </span>
     </div>
   </AbsoluteFill>
 );

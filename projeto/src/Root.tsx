@@ -584,8 +584,10 @@ export const RemotionRoot: React.FC = () => {
           video: "01" as const,
           inicio: 48,
           topo: true,
-          l1: "QUEM PAGA O LANCHE",
-          l2: "dos fornecedores?",
+          l1: "OBRIGAÇÃO OU",
+          l2: "RESPONSABILIDADE?",
+          tam: 150,
+          tam2: 102,
         }}
         durationInFrames={1}
         fps={FPS}
@@ -598,8 +600,9 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           video: "02" as const,
           inicio: 8,
-          l1: "QUANTAS PESSOAS",
-          l2: "no seu dia?",
+          l1: "NÃO É UMA",
+          l2: "PESSOA SÓ",
+          tam: 170,
         }}
         durationInFrames={1}
         fps={FPS}
