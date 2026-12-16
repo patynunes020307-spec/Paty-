@@ -5,6 +5,7 @@ import { BastidoresSemana, BASTIDORES_DURACAO } from "./BastidoresSemana";
 import { CORTES, CorteFilme, duracaoCorte, FPS } from "./CorteFilme";
 import { DIARIO, Diario, duracaoDiario } from "./Diario";
 import { CapaFalado, duracaoFalado, Falado } from "./Falado";
+import { CapaFaladoN, duracaoFaladoN, FaladoN } from "./Falado2";
 import {
   ANTES_CONVIDADOS,
   ASSESSORA,
@@ -517,6 +518,89 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="CapaFaladoNoivaAtrasou"
         component={CapaFalado}
+        durationInFrames={1}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="FaladoLanche"
+        component={FaladoN}
+        defaultProps={{ video: "01" as const, variante: "base" as const }}
+        durationInFrames={duracaoFaladoN({ video: "01", variante: "base" })}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="FaladoLancheDirect"
+        component={FaladoN}
+        defaultProps={{ video: "01" as const, variante: "direct" as const }}
+        durationInFrames={duracaoFaladoN({ video: "01", variante: "direct" })}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="FaladoLancheTikTok"
+        component={FaladoN}
+        defaultProps={{ video: "01" as const, variante: "tiktok" as const }}
+        durationInFrames={duracaoFaladoN({ video: "01", variante: "tiktok" })}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="FaladoEquipe"
+        component={FaladoN}
+        defaultProps={{ video: "02" as const, variante: "base" as const }}
+        durationInFrames={duracaoFaladoN({ video: "02", variante: "base" })}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="FaladoEquipeDirect"
+        component={FaladoN}
+        defaultProps={{ video: "02" as const, variante: "direct" as const }}
+        durationInFrames={duracaoFaladoN({ video: "02", variante: "direct" })}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="FaladoEquipeTikTok"
+        component={FaladoN}
+        defaultProps={{ video: "02" as const, variante: "tiktok" as const }}
+        durationInFrames={duracaoFaladoN({ video: "02", variante: "tiktok" })}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="CapaFaladoLanche"
+        component={CapaFaladoN}
+        defaultProps={{
+          video: "01" as const,
+          inicio: 48,
+          topo: true,
+          l1: "QUEM PAGA O LANCHE",
+          l2: "dos fornecedores?",
+        }}
+        durationInFrames={1}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="CapaFaladoEquipe"
+        component={CapaFaladoN}
+        defaultProps={{
+          video: "02" as const,
+          inicio: 8,
+          l1: "QUANTAS PESSOAS",
+          l2: "no seu dia?",
+        }}
         durationInFrames={1}
         fps={FPS}
         width={1080}
