@@ -32,7 +32,16 @@ type Trecho = {
   texto?: string;
   arquivo?: string;
   legendas?: string;
+  titulo?: Frase; // só nos ganchos: bloco de título digitado nos 2 primeiros segundos
+  // enquadramento fixo do trecho (nunca segue o rosto): zoom e quanto subir a imagem
+  // em px, para o texto do terço de baixo não cobrir o rosto
+  zoom?: number;
+  subir?: number;
 };
+
+// Bloco de texto do Guia (seção 11): fio nude + etiqueta Montserrat maiúscula,
+// frase em Cormorant com a 2ª linha em itálico nude. Máximo 2 linhas.
+export type Frase = { etiqueta: string; linha: string; italico: string };
 
 export type VersaoGanchoProps = {
   arquivo: string; // em public/
@@ -42,6 +51,7 @@ export type VersaoGanchoProps = {
   ganchos: Trecho[];
   corpo: Trecho[];
   versao: number; // 1 = primeiro gancho
+  final?: Frase & { segundos: number }; // frase final + CTA sobre a última cena
   captions?: Record<string, Caption[]>; // por arquivo de legendas; preenchido pelo calculateMetadata
 };
 
@@ -83,13 +93,16 @@ const normalizar = (s: string) =>
     .replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9]/g, "");
 
-// Legenda: 2–4 palavras por vez, Montserrat clara; palavra-chave em Cormorant itálico nude.
-// Centralizada, acima da área dos botões do Instagram.
+// Legenda da fala (Guia, "Paty & Vivi respondem" + estilo falado de 11/12/2026):
+// Montserrat pequena, alinhada à esquerda, uma frase curta por vez, cada palavra
+// entrando com fade da esquerda para a direita junto com a voz;
+// palavra-chave em Cormorant itálico nude. Sem caixa atrás.
 const Legenda: React.FC<{
   captions: Caption[];
   trecho: Trecho;
   palavrasChave: string[];
-}> = ({ captions, trecho, palavrasChave }) => {
+  ocultarApos?: number; // quadro a partir do qual some (frase final na tela)
+}> = ({ captions, trecho, palavrasChave, ocultarApos }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const chaves = new Set(palavrasChave.map(normalizar));
@@ -111,7 +124,7 @@ const Legenda: React.FC<{
 
   const { pages } = createTikTokStyleCaptions({
     captions: locais,
-    combineTokensWithinMilliseconds: 900,
+    combineTokensWithinMilliseconds: 1100,
   });
   const agoraMs = (frame / fps) * 1000;
   const pagina = pages.find(
@@ -119,45 +132,132 @@ const Legenda: React.FC<{
       agoraMs >= p.startMs &&
       agoraMs < (pages[i + 1]?.startMs ?? p.startMs + p.durationMs + 400),
   );
-  if (!pagina) return null;
-
-  const entrada = interpolate(agoraMs - pagina.startMs, [0, 140], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.bezier(0.16, 1, 0.3, 1),
-  });
+  if (!pagina || (ocultarApos !== undefined && frame >= ocultarApos))
+    return <div style={{ height: 62 }} />;
 
   return (
-    <div
-      style={{
-        position: "absolute",
-        left: 90,
-        right: 90,
-        bottom: 400,
-        textAlign: "center",
-        opacity: entrada,
-        translate: `0px ${interpolate(entrada, [0, 1], [12, 0])}px`,
-      }}
-    >
+    <div style={{ minHeight: 62, lineHeight: 1.2 }}>
       {pagina.tokens.map((t, i) => {
         const chave = chaves.has(normalizar(t.text));
+        const v = interpolate(agoraMs - t.fromMs, [0, 160], [0, 1], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+          easing: Easing.bezier(0.16, 1, 0.3, 1),
+        });
         return (
           <span
             key={i}
             style={{
               whiteSpace: "pre",
+              display: "inline-block",
+              opacity: v,
+              translate: `${interpolate(v, [0, 1], [-10, 0])}px 0px`,
               fontFamily: chave ? serif : sans,
               fontStyle: chave ? "italic" : "normal",
               fontWeight: 600,
-              fontSize: chave ? 92 : 64,
+              fontSize: chave ? 62 : 44,
               color: chave ? COR.nude : COR.fundoClaro,
-              lineHeight: 1.15,
             }}
           >
             {t.text}
           </span>
         );
       })}
+    </div>
+  );
+};
+
+const suave = {
+  extrapolateLeft: "clamp",
+  extrapolateRight: "clamp",
+  easing: Easing.bezier(0.16, 1, 0.3, 1),
+} as const;
+
+// Bloco de título. "digitar": gancho letra por letra (~25 letras/s) com cursor
+// fino parado (sem piscar). "entrar": fade + subida curta de 24 px em 0,45 s.
+// Fio nude se desenha da esquerda para a direita em 0,5 s. Saída em fade de 0,3 s.
+const BlocoTitulo: React.FC<{
+  frase: Frase;
+  modo: "digitar" | "entrar";
+  duracao: number; // quadros visíveis
+}> = ({ frase, modo, duracao }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const seg = frame / fps;
+  const saida = interpolate(
+    frame,
+    [duracao - 0.3 * fps, duracao],
+    [1, 0],
+    suave,
+  );
+  const entrada =
+    modo === "entrar" ? interpolate(frame, [0, 0.45 * fps], [0, 1], suave) : 1;
+  const fio = interpolate(frame, [0, 0.5 * fps], [0, 64], suave);
+
+  const letras = modo === "digitar" ? Math.floor(seg * 25) : Infinity;
+  const l1 = frase.linha.slice(0, letras);
+  const l2 = frase.italico.slice(0, Math.max(0, letras - frase.linha.length));
+  const digitando = letras < frase.linha.length + frase.italico.length;
+  const cursor = (
+    <span
+      style={{
+        display: "inline-block",
+        width: 3,
+        height: "0.85em",
+        marginLeft: 4,
+        verticalAlign: "-0.08em",
+        backgroundColor: COR.nude,
+      }}
+    />
+  );
+
+  return (
+    <div
+      style={{
+        opacity: entrada * saida,
+        translate: `0px ${interpolate(entrada, [0, 1], [24, 0])}px`,
+        marginBottom: 22,
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 20,
+          marginBottom: 18,
+        }}
+      >
+        <div style={{ width: fio, height: 3, backgroundColor: COR.nude }} />
+        <div
+          style={{
+            color: COR.nude,
+            fontFamily: sans,
+            fontWeight: 500,
+            fontSize: 26,
+            letterSpacing: 5,
+            textTransform: "uppercase",
+          }}
+        >
+          {frase.etiqueta}
+        </div>
+      </div>
+      <div
+        style={{
+          color: COR.fundoClaro,
+          fontFamily: serif,
+          fontWeight: 600,
+          fontSize: 74,
+          lineHeight: 1.05,
+        }}
+      >
+        {l1}
+        {digitando && l2 === "" ? cursor : null}
+        <br />
+        <span style={{ fontStyle: "italic", color: COR.nude }}>
+          {l2}
+          {digitando && l2 !== "" ? cursor : null}
+        </span>
+      </div>
     </div>
   );
 };
@@ -221,20 +321,58 @@ export const VersaoGancho: React.FC<VersaoGanchoProps> = (props) => {
                 objectPosition: props.enquadramento,
                 // zoom leve alternado a cada corte (disfarça o pulo do corte seco);
                 // valor fixo dentro do trecho: não pulsa nem segue rosto
-                scale: i % 2 === 0 ? 1 : 1.08,
+                scale: t.zoom ?? (i % 2 === 0 ? 1 : 1.08),
+                translate: `0px ${-(t.subir ?? 0)}px`,
               }}
             />
-            {/* Degradê petróleo só na base, para leitura da legenda */}
+            {/* Degradê petróleo em faixa pequena e discreta na base (Guia 15/12/2026:
+                gradiente pesado proibido; no Reel falado, mais leve e rosto limpo) */}
             <AbsoluteFill
               style={{
-                background: `linear-gradient(to top, ${COR.petroleoEscuro}e6 0%, ${COR.petroleoEscuro}99 22%, ${COR.petroleoEscuro}00 48%)`,
+                background: `linear-gradient(to top, ${COR.petroleoEscuro}d9 0%, ${COR.petroleoEscuro}a6 18%, ${COR.petroleoEscuro}59 28%, ${COR.petroleoEscuro}00 38%)`,
               }}
             />
-            <Legenda
-              captions={props.captions?.[t.legendas ?? props.legendas] ?? []}
-              trecho={t}
-              palavrasChave={props.palavrasChave}
-            />
+            {/* Terço de baixo, margem 96 px, acima da faixa de botões do Instagram */}
+            <div
+              style={{
+                position: "absolute",
+                left: 96,
+                right: 96,
+                bottom: 330,
+                // sombra suave só para leitura sobre roupa clara (nunca sombra pesada)
+                textShadow: `0 2px 14px ${COR.petroleoEscuro}b3`,
+              }}
+            >
+              {i === 0 && t.titulo ? (
+                <BlocoTitulo
+                  frase={t.titulo}
+                  modo="digitar"
+                  duracao={Math.min(dur, Math.round(5.5 * fps))}
+                />
+              ) : null}
+              {i === trechos.length - 1 && props.final ? (
+                <Sequence
+                  from={dur - Math.round(props.final.segundos * fps)}
+                  layout="none"
+                >
+                  <BlocoTitulo
+                    frase={props.final}
+                    modo="entrar"
+                    duracao={Math.round(props.final.segundos * fps) + 30}
+                  />
+                </Sequence>
+              ) : null}
+              <Legenda
+                captions={props.captions?.[t.legendas ?? props.legendas] ?? []}
+                trecho={t}
+                palavrasChave={props.palavrasChave}
+                ocultarApos={
+                  i === trechos.length - 1 && props.final
+                    ? dur - Math.round(props.final.segundos * fps)
+                    : undefined
+                }
+              />
+            </div>
           </Sequence>
         );
       })}

@@ -2,7 +2,7 @@
 
 **Fonte única:** Notion › Marketing & Conteúdo › 🧭 Guia de Publicações — fonte única
 https://app.notion.com/p/4010c576a2f9813aba6cde5bedf53bb7
-**Versão aplicada:** consolidada de 02/11/2026 (página editada em 10/11/2026).
+**Versão aplicada:** atualizada no Notion em 15/12/2026 (conferida em 16/12/2026). Em conflito, vale o Notion — esta ficha é só resumo.
 **Antes de cada produção:** abrir o Guia no Notion e conferir se a versão mudou. Se mudou, atualizar esta ficha e `src/marca.ts` antes de editar.
 Hierarquia: decisão expressa mais recente da Paty → Guia → Calendário Editorial → referências históricas.
 Substitui o "padrão visual v6" (Areia #FAF7F3, selo como tela final), que deixou de valer.
@@ -39,3 +39,14 @@ Arquivos em `referencias/` (fora do git): Reel 02/11 "Antes de abrir as portas" 
 - Fechamento do Reel aprovado: fundo claro com a logo oficial (variação nude + verde-água).
   ⚠ Conflita com o Guia ("sem tela final de logo"); aplicado por ser a referência aprovada mais recente — confirmar com a Paty.
 - Logos oficiais recebidas em 19/11/2026: `public/marca/oficial/` (selo circular petróleo, selo circular nude, logo script petróleo, logo script nude/verde-água). JPG com fundo branco: usar só sobre fundo claro (multiply), nunca recolorir.
+
+## Atualização 15/12/2026 (vale sobre o que estiver acima em conflito)
+- Vídeo: seção 11 do Guia é a instrução vigente. Reel 15–20 s (Paty & Vivi respondem pode passar um pouco se o assunto pedir); gancho nos 2–3 primeiros segundos.
+- **Degradê só em faixa pequena e discreta na base**; névoa azul e véu/gradiente petróleo pesado **proibidos**. Reel falado: degradê mais leve, rosto limpo.
+- **Sem tela final e sem logo no fim do Reel**: termina numa cena real com a frase final + etiqueta-CTA. Logo só na capa. (Substitui o fechamento com logo de 19/11.)
+- CTA único: "Manda a data e a cidade no direct." (TikTok: "nos comentários"). Postar no TikTok junto, versão sem CTA de Instagram.
+- Som: som dentro do arquivo pode ir automático; música em alta do app = POSTAR COM MÚSICA NO APP; vídeo mudo nunca é agendado; nunca música clássica adicionada. Fala mantida no formato falado.
+- Reel falado (Paty & Vivi respondem): bloco de título (fio nude + etiqueta Montserrat maiúscula + Cormorant com 2ª linha em itálico nude) digitado no gancho (~25 letras/s, cursor fino parado); legenda da fala em Montserrat pequena, alinhada à esquerda, palavra por palavra com fade da esquerda para a direita, palavra-chave em Cormorant itálico nude; cortes secos com punch-in permitidos.
+- Animações permitidas: só as da seção 11 › 2B. Um texto/animação de cada vez. Nada cobre rosto, alianças ou ação principal.
+- Números oficiais: "12 anos · mais de 500 eventos". Nunca "zero imprevistos" nem "casamento perfeito". Plano de serviço, nunca "pacote".
+- Crédito de fotógrafo/videomaker opcional (obrigatório só por licença). P&B permitido no corpo; capa sempre colorida.

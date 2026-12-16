@@ -4,13 +4,54 @@
   "arquivo": "brutos/teste-visual/IMG_0316.mp4",
   "legendas": "legendas/teste-visual-0316.json",
   "enquadramento": "50% 40%",
-  "palavrasChave": ["noiva", "errada", "imprevisto", "equipe", "momento"],
+  "palavrasChave": [
+    "noiva",
+    "errada",
+    "imprevisto",
+    "equipe",
+    "momento"
+  ],
   "ganchos": [
-    { "inicio": 1.2, "fim": 7.55, "texto": "A pergunta que toda noiva faz pra gente na primeira conversa: e se der alguma coisa errada? O que a gente vai fazer?" }
+    {
+      "inicio": 1.2,
+      "fim": 7.55,
+      "texto": "A pergunta que toda noiva faz pra gente na primeira conversa: e se der alguma coisa errada? O que a gente vai fazer?",
+      "titulo": {
+        "etiqueta": "Paty & Vivi respondem",
+        "linha": "E se der alguma coisa",
+        "italico": "errada?"
+      }
+    }
   ],
   "corpo": [
-    { "arquivo": "brutos/teste-visual/IMG_0317.mp4", "legendas": "legendas/teste-visual-0317.json", "inicio": 0.0, "fim": 5.2, "texto": "A verdade é que imprevisto acontece: chuva, [?], atrasos." },
-    { "arquivo": "brutos/teste-visual/IMG_0319.mp4", "legendas": "legendas/teste-visual-0319.json", "inicio": 0.0, "fim": 6.6, "texto": "A diferença é que quando você tem uma equipe, o imprevisto acontece e você nem fica sabendo e ela resolve por você." },
-    { "arquivo": "brutos/teste-visual/IMG_0322.mp4", "legendas": "legendas/teste-visual-0322.json", "inicio": 0.0, "fim": 4.5, "texto": "É pra isso que a gente está lá, pra vocês viverem o momento, o dia, e a gente cuidar do resto." }
-  ]
+    {
+      "arquivo": "brutos/teste-visual/IMG_0317.mp4",
+      "legendas": "legendas/teste-visual-0317.json",
+      "inicio": 0.0,
+      "fim": 5.2,
+      "texto": "A verdade é que imprevisto acontece: chuva, [?], atrasos."
+    },
+    {
+      "arquivo": "brutos/teste-visual/IMG_0319.mp4",
+      "legendas": "legendas/teste-visual-0319.json",
+      "inicio": 0.0,
+      "fim": 6.6,
+      "texto": "A diferença é que quando você tem uma equipe, o imprevisto acontece e você nem fica sabendo e ela resolve por você."
+    },
+    {
+      "arquivo": "brutos/teste-visual/IMG_0322.mp4",
+      "legendas": "legendas/teste-visual-0322.json",
+      "inicio": 0.0,
+      "fim": 4.5,
+      "texto": "É pra isso que a gente está lá, pra vocês viverem o momento, o dia, e a gente cuidar do resto.",
+      "zoom": 1.2,
+      "subir": 180
+    }
+  ],
+  "final": {
+    "etiqueta": "Manda a data e a cidade no direct",
+    "linha": "Vocês vivem o momento.",
+    "italico": "A gente cuida do resto.",
+    "segundos": 3
+  }
 }

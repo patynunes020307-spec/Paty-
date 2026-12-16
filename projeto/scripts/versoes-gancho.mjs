@@ -242,6 +242,7 @@ for (const n of versoes) {
       palavrasChave: config.palavrasChave ?? [],
       ganchos: config.ganchos,
       corpo: config.corpo,
+      final: config.final,
       versao: n,
     }),
   );
