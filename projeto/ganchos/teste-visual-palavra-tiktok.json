@@ -1,0 +1,104 @@
+{
+  "status": "versão TikTok da peça aprovada em 16/12/2026 (só muda a CTA)",
+  "slug": "teste-visual",
+  "arquivo": "brutos/teste-visual/IMG_0316.mp4",
+  "legendas": "legendas/teste-visual-0316.json",
+  "enquadramento": "50% 40%",
+  "palavrasChave": [
+    "noiva",
+    "errada",
+    "imprevisto",
+    "equipe",
+    "momento"
+  ],
+  "ganchos": [
+    {
+      "inicio": 1.2,
+      "fim": 3.62,
+      "texto": "A pergunta que toda noiva faz pra gente,",
+      "titulo": {
+        "etiqueta": "Paty & Vivi respondem",
+        "linha": "E se der alguma coisa",
+        "italico": "errada?"
+      }
+    }
+  ],
+  "corpo": [
+    {
+      "arquivo": "brutos/teste-visual/IMG_0316.mp4",
+      "legendas": "legendas/teste-visual-0316.json",
+      "inicio": 5.12,
+      "fim": 7.52,
+      "texto": "e se der alguma coisa errada? O que a gente vai fazer?",
+      "zoom": 1.15,
+      "subir": 130
+    },
+    {
+      "arquivo": "brutos/teste-visual/IMG_0317.mp4",
+      "legendas": "legendas/teste-visual-0317.json",
+      "inicio": 0,
+      "fim": 3.8,
+      "texto": "A verdade é que imprevisto acontece: chuva,",
+      "palavra": {
+        "texto": "IMPREVISTO",
+        "de": 1.48,
+        "ate": 3.18,
+        "recorte": "recorte/teste-visual-0317",
+        "topo": 480,
+        "tamanho": 172
+      }
+    },
+    {
+      "arquivo": "brutos/teste-visual/IMG_0317.mp4",
+      "legendas": "legendas/teste-visual-0317.json",
+      "inicio": 4.38,
+      "fim": 5.15,
+      "texto": "atrasos."
+    },
+    {
+      "arquivo": "brutos/teste-visual/IMG_0319.mp4",
+      "legendas": "legendas/teste-visual-0319.json",
+      "inicio": 0.18,
+      "fim": 2.42,
+      "texto": "A diferença é que quando você tem uma equipe,",
+      "palavra": {
+        "texto": "EQUIPE",
+        "de": 2.14,
+        "ate": 3.83,
+        "recorte": "recorte/teste-visual-0319",
+        "topo": 370,
+        "tamanho": 255
+      }
+    },
+    {
+      "arquivo": "brutos/teste-visual/IMG_0319.mp4",
+      "legendas": "legendas/teste-visual-0319.json",
+      "inicio": 2.66,
+      "fim": 6.58,
+      "texto": "o imprevisto acontece e você nem fica sabendo e ela resolve por você.",
+      "palavra": {
+        "texto": "EQUIPE",
+        "de": 2.14,
+        "ate": 3.83,
+        "recorte": "recorte/teste-visual-0319",
+        "topo": 370,
+        "tamanho": 255
+      }
+    },
+    {
+      "arquivo": "brutos/teste-visual/IMG_0322.mp4",
+      "legendas": "legendas/teste-visual-0322.json",
+      "inicio": 0,
+      "fim": 4.5,
+      "zoom": 1.3,
+      "subir": 280,
+      "texto": "É pra isso que a gente está lá, pra vocês viverem o momento, o dia, e a gente cuidar do resto."
+    }
+  ],
+  "final": {
+    "etiqueta": "Manda a data e a cidade nos comentários",
+    "linha": "Vocês vivem o momento.",
+    "italico": "A gente cuida do resto.",
+    "segundos": 3
+  }
+}
