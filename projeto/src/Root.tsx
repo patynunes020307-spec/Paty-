@@ -4,6 +4,7 @@ import { TesteEdita } from "./TesteEdita";
 import { BastidoresSemana, BASTIDORES_DURACAO } from "./BastidoresSemana";
 import { CORTES, CorteFilme, duracaoCorte, FPS } from "./CorteFilme";
 import { DIARIO, Diario, duracaoDiario } from "./Diario";
+import { CapaFalado, duracaoFalado, Falado } from "./Falado";
 import {
   ANTES_CONVIDADOS,
   ASSESSORA,
@@ -482,6 +483,41 @@ export const RemotionRoot: React.FC = () => {
         component={MotionReel}
         defaultProps={GOLA_B}
         durationInFrames={duracaoMotion(GOLA_B)}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="FaladoNoivaAtrasou"
+        component={Falado}
+        defaultProps={{ variante: "base" as const }}
+        durationInFrames={duracaoFalado({ variante: "base" })}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="FaladoNoivaAtrasouDirect"
+        component={Falado}
+        defaultProps={{ variante: "direct" as const }}
+        durationInFrames={duracaoFalado({ variante: "direct" })}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="FaladoNoivaAtrasouTikTok"
+        component={Falado}
+        defaultProps={{ variante: "tiktok" as const }}
+        durationInFrames={duracaoFalado({ variante: "tiktok" })}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="CapaFaladoNoivaAtrasou"
+        component={CapaFalado}
+        durationInFrames={1}
         fps={FPS}
         width={1080}
         height={1920}
