@@ -1,5 +1,5 @@
 {
-  "status": "teste de visual — ordem e final ainda não confirmados pela Paty",
+  "status": "confirmado pela Paty em 16/12/2026 (visual, duração ~20 s, etiqueta)",
   "slug": "teste-visual",
   "arquivo": "brutos/teste-visual/IMG_0316.mp4",
   "legendas": "legendas/teste-visual-0316.json",
@@ -14,8 +14,8 @@
   "ganchos": [
     {
       "inicio": 1.2,
-      "fim": 7.55,
-      "texto": "A pergunta que toda noiva faz pra gente na primeira conversa: e se der alguma coisa errada? O que a gente vai fazer?",
+      "fim": 3.62,
+      "texto": "A pergunta que toda noiva faz pra gente,",
       "titulo": {
         "etiqueta": "Paty & Vivi respondem",
         "linha": "E se der alguma coisa",
@@ -25,27 +25,50 @@
   ],
   "corpo": [
     {
+      "arquivo": "brutos/teste-visual/IMG_0316.mp4",
+      "legendas": "legendas/teste-visual-0316.json",
+      "inicio": 5.12,
+      "fim": 7.52,
+      "texto": "e se der alguma coisa errada? O que a gente vai fazer?",
+      "zoom": 1.15,
+      "subir": 130
+    },
+    {
       "arquivo": "brutos/teste-visual/IMG_0317.mp4",
       "legendas": "legendas/teste-visual-0317.json",
       "inicio": 0.0,
-      "fim": 5.2,
-      "texto": "A verdade é que imprevisto acontece: chuva, [?], atrasos."
+      "fim": 3.8,
+      "texto": "A verdade é que imprevisto acontece: chuva,"
+    },
+    {
+      "arquivo": "brutos/teste-visual/IMG_0317.mp4",
+      "legendas": "legendas/teste-visual-0317.json",
+      "inicio": 4.38,
+      "fim": 5.15,
+      "texto": "atrasos."
     },
     {
       "arquivo": "brutos/teste-visual/IMG_0319.mp4",
       "legendas": "legendas/teste-visual-0319.json",
-      "inicio": 0.0,
-      "fim": 6.6,
-      "texto": "A diferença é que quando você tem uma equipe, o imprevisto acontece e você nem fica sabendo e ela resolve por você."
+      "inicio": 0.18,
+      "fim": 2.42,
+      "texto": "A diferença é que quando você tem uma equipe,"
+    },
+    {
+      "arquivo": "brutos/teste-visual/IMG_0319.mp4",
+      "legendas": "legendas/teste-visual-0319.json",
+      "inicio": 2.66,
+      "fim": 6.58,
+      "texto": "o imprevisto acontece e você nem fica sabendo e ela resolve por você."
     },
     {
       "arquivo": "brutos/teste-visual/IMG_0322.mp4",
       "legendas": "legendas/teste-visual-0322.json",
       "inicio": 0.0,
       "fim": 4.5,
-      "texto": "É pra isso que a gente está lá, pra vocês viverem o momento, o dia, e a gente cuidar do resto.",
-      "zoom": 1.2,
-      "subir": 180
+      "zoom": 1.3,
+      "subir": 280,
+      "texto": "É pra isso que a gente está lá, pra vocês viverem o momento, o dia, e a gente cuidar do resto."
     }
   ],
   "final": {

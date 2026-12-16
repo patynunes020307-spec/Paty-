@@ -58,6 +58,13 @@ export type CapaProps = {
   frase: Frase;
   // posição da logo (precisa cair sobre área clara: a logo é JPG com fundo branco)
   logo?: { top: number; left: number; width: number };
+  // Opções para capas novas (Guia 15/12/2026: degradê só em faixa discreta na base).
+  // Omitidas, a capa fica igual às já aprovadas.
+  degrade?: string;
+  zoom?: number;
+  subir?: number; // px que a imagem sobe (enquadramento fixo; texto não cobre rosto)
+  baseTexto?: number; // distância do bloco de texto até a base
+  tamanhoTitulo?: number;
 };
 
 export const CAPA_ENSAIO: CapaProps = {
@@ -116,12 +123,35 @@ export const CAPA_ANTES_CONVIDADOS: CapaProps = {
   logo: { top: 70, left: 60, width: 300 },
 };
 
+export const CAPA_TESTE_VISUAL: CapaProps = {
+  arquivo: "brutos/teste-visual/IMG_0316.mp4",
+  inicio: 8.2,
+  enquadramento: "50% 50%",
+  frase: {
+    kicker: "Paty & Vivi respondem",
+    linha: "E se der alguma coisa",
+    italico: "errada?",
+  },
+  logo: { top: 90, left: 60, width: 280 },
+  degrade:
+    "linear-gradient(to top, rgba(7,33,38,0.85) 0%, rgba(7,33,38,0.65) 18%, rgba(7,33,38,0.35) 28%, rgba(7,33,38,0) 38%)",
+  zoom: 1.3,
+  subir: 270, // máximo sem faixa vazia: 960 × (zoom − 1) = 288
+  baseTexto: 420,
+  tamanhoTitulo: 96,
+};
+
 export const Capa: React.FC<CapaProps> = ({
   arquivo,
   inicio,
   enquadramento,
   frase,
   logo,
+  degrade,
+  zoom,
+  subir,
+  baseTexto,
+  tamanhoTitulo,
 }) => {
   const { fps } = useVideoConfig();
   return (
@@ -132,9 +162,15 @@ export const Capa: React.FC<CapaProps> = ({
         trimBefore={Math.round(inicio * fps)}
         muted
         objectFit="cover"
-        style={{ width: "100%", height: "100%", objectPosition: enquadramento }}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectPosition: enquadramento,
+          scale: zoom ?? 1,
+          translate: `0px ${-(subir ?? 0)}px`,
+        }}
       />
-      <AbsoluteFill style={{ background: DEGRADE }} />
+      <AbsoluteFill style={{ background: degrade ?? DEGRADE }} />
       <Img
         src={staticFile("marca/oficial/logo-script-nude-verdeagua.jpg")}
         style={{
@@ -150,7 +186,10 @@ export const Capa: React.FC<CapaProps> = ({
           position: "absolute",
           left: 96,
           right: 60,
-          bottom: 520,
+          bottom: baseTexto ?? 520,
+          textShadow: degrade
+            ? `0 2px 14px ${COR.petroleoEscuro}b3`
+            : undefined,
         }}
       >
         <div
@@ -180,7 +219,7 @@ export const Capa: React.FC<CapaProps> = ({
             color: COR.fundoClaro,
             fontFamily: serif,
             fontWeight: 500,
-            fontSize: 112,
+            fontSize: tamanhoTitulo ?? 112,
             lineHeight: 1.04,
           }}
         >

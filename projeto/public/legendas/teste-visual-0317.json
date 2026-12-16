@@ -42,18 +42,11 @@
     "confidence": 0.939703
   },
   {
-    "text": " chuva",
+    "text": " chuva,",
     "startMs": 3260,
     "endMs": 4020,
     "timestampMs": 3320,
     "confidence": 0.496682
-  },
-  {
-    "text": " atrás",
-    "startMs": 4280,
-    "endMs": 4640,
-    "timestampMs": 4340,
-    "confidence": 0.678571
   },
   {
     "text": " atrasos.",

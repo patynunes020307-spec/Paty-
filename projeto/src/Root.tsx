@@ -17,6 +17,7 @@ import {
   CAPA_DAMARYS,
   CAPA_MONTAGEM,
   CAPA_ENSAIO,
+  CAPA_TESTE_VISUAL,
   STORIES,
   Story,
 } from "./EnsaioExtras";
@@ -222,6 +223,15 @@ export const RemotionRoot: React.FC = () => {
         component={MotionReel}
         defaultProps={ANTES_CONVIDADOS}
         durationInFrames={duracaoMotion(ANTES_CONVIDADOS)}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="CapaTesteVisual"
+        component={Capa}
+        defaultProps={CAPA_TESTE_VISUAL}
+        durationInFrames={1}
         fps={FPS}
         width={1080}
         height={1920}

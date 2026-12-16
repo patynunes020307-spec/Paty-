@@ -103,7 +103,7 @@ const esperadoDe = (trechos, limiteS) => {
   const saida = [];
   for (const t of trechos) {
     for (const c of legendasDe(t)) {
-      if (c.startMs >= t.inicio * 1000 - 50 && c.startMs < t.fim * 1000 - 80) {
+      if (c.startMs >= t.inicio * 1000 - 50 && c.startMs < t.fim * 1000 + 50) {
         const naSaida = decorrido + (c.startMs / 1000 - t.inicio);
         if (limiteS === undefined || naSaida < limiteS) saida.push(c.text);
       }

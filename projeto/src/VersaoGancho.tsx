@@ -112,7 +112,7 @@ const Legenda: React.FC<{
     .filter(
       (c) =>
         c.startMs >= trecho.inicio * 1000 - 50 &&
-        c.startMs < trecho.fim * 1000 - 80,
+        c.startMs < trecho.fim * 1000 + 50,
     )
     .map((c) => ({
       ...c,
@@ -268,6 +268,7 @@ export const VersaoGancho: React.FC<VersaoGanchoProps> = (props) => {
   const inicios = trechos.map((_, i) =>
     trechos.slice(0, i).reduce((t, c) => t + quadros(c), 0),
   );
+  const total = trechos.reduce((t, c) => t + quadros(c), 0);
 
   if (
     trechos.length === 0 ||
@@ -343,13 +344,6 @@ export const VersaoGancho: React.FC<VersaoGanchoProps> = (props) => {
                 textShadow: `0 2px 14px ${COR.petroleoEscuro}b3`,
               }}
             >
-              {i === 0 && t.titulo ? (
-                <BlocoTitulo
-                  frase={t.titulo}
-                  modo="digitar"
-                  duracao={Math.min(dur, Math.round(5.5 * fps))}
-                />
-              ) : null}
               {i === trechos.length - 1 && props.final ? (
                 <Sequence
                   from={dur - Math.round(props.final.segundos * fps)}
@@ -376,6 +370,31 @@ export const VersaoGancho: React.FC<VersaoGanchoProps> = (props) => {
           </Sequence>
         );
       })}
+      {/* Título do gancho: atravessa os cortes do início (até 5,5 s), logo acima
+          da linha da legenda (bottom 330 + altura reservada da legenda 62) */}
+      {trechos[0].titulo ? (
+        <Sequence
+          name="Título do gancho"
+          durationInFrames={Math.min(total, Math.round(5.5 * fps))}
+          premountFor={fps}
+        >
+          <div
+            style={{
+              position: "absolute",
+              left: 96,
+              right: 96,
+              bottom: 330 + 62,
+              textShadow: `0 2px 14px ${COR.petroleoEscuro}b3`,
+            }}
+          >
+            <BlocoTitulo
+              frase={trechos[0].titulo}
+              modo="digitar"
+              duracao={Math.min(total, Math.round(5.5 * fps))}
+            />
+          </div>
+        </Sequence>
+      ) : null}
     </AbsoluteFill>
   );
 };
