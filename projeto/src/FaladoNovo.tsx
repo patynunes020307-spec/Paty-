@@ -134,7 +134,7 @@ const N2: Config = {
     { de: 14.05, ate: 15.9, video: P + "b7969.mp4", inicio: 0 }, // "a outra confere o salão"
     { de: 15.9, ate: 18.9, video: P + "b8073.mp4", inicio: 0 }, // "som, luz, fornecedores"
     { de: 28.5, ate: 30.5, video: P + "b8043.mp4", inicio: 2 }, // "número de convidados"
-    { de: 45.48, ate: 50.3, video: P + "b8052.mp4", inicio: 2 }, // "equipe boa tem função clara"
+    { de: 45.48, ate: 50.3, video: P + "b8054.mp4", inicio: 1 }, // "equipe boa tem função clara"
   ],
   quadros: [
     {
@@ -143,7 +143,7 @@ const N2: Config = {
       itens: [
         { em: 19.3, img: P + "s8104.jpg" },
         { em: 20.5, img: P + "s8052.jpg" },
-        { em: 22.0, img: P + "s8035.jpg" }, // cada uma na sua função
+        { em: 22.0, img: P + "s8078.jpg" }, // cada uma na sua função
       ],
     },
     {
@@ -199,25 +199,25 @@ const N3: Config = {
   desce: 0,
   legendaBaixo: 290,
   broll: [
-    { de: 11.42, ate: 15.9, video: P + "b8104.mp4", inicio: 0 }, // "quem trabalha muitas horas no seu casamento"
-    { de: 28.94, ate: 31.5, video: P + "b8023.mp4", inicio: 0.5 }, // "o bufê fornece a refeição da equipe"
-    { de: 44.24, ate: 47.2, video: P + "b8146.mp4", inicio: 0 }, // "horário combinado no roteiro"
-    { de: 49.1, ate: 52.3, video: P + "b8052.mp4", inicio: 2 }, // "nenhuma função descoberta"
-    { de: 56.68, ate: 61.6, video: P + "b8027.mp4", inicio: 0 }, // "contrato, lista de equipe e roteiro do dia"
+    { de: 11.42, ate: 15.9, video: P + "b7877.mp4", inicio: 0.5 }, // "quem trabalha muitas horas no seu casamento"
+    { de: 28.94, ate: 31.5, video: P + "b8042.mp4", inicio: 0 }, // "o bufê fornece a refeição da equipe"
+    { de: 44.24, ate: 47.2, video: P + "b8068.mp4", inicio: 2.2 }, // "horário combinado no roteiro"
+    { de: 49.1, ate: 52.3, video: P + "b8078.mp4", inicio: 1 }, // "nenhuma função descoberta"
+    { de: 56.68, ate: 61.6, video: P + "b8104.mp4", inicio: 2.5 }, // "contrato, lista de equipe e roteiro do dia"
   ],
   quadros: [
     {
       de: 17.0,
       ate: 24.5,
       itens: [
-        { em: 17.12, img: P + "s7969.jpg" }, // cerimonial
-        { em: 18.5, img: P + "s8073.jpg" }, // foto, filmagem
-        { em: 22.86, img: P + "s8106.jpg" }, // segurança e muito mais
+        { em: 17.12, img: P + "s7988.jpg" }, // cerimonial (equipe junta)
+        { em: 18.5, img: P + "s8148.jpg" }, // foto, filmagem (equipe + fotógrafos)
+        { em: 22.86, img: P + "s8105.jpg" }, // segurança e muito mais (equipe à noite)
       ],
     },
   ],
   emojis: [
-    { em: 30.1, e: "🍽️" }, // refeição
+    { em: 30.1, e: "🍲" }, // refeição
     { em: 45.6, e: "⏰" }, // horário
   ],
   fimTiktok: 62.2,

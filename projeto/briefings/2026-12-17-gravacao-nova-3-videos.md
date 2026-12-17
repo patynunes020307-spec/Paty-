@@ -40,3 +40,4 @@ Correções: "12h/16h" → "12 horas/16 horas"; "sol" → "som"; "buffet"/"Bifin
 
 ## Log de versões
 - v1 (17/12): exports/novo-noiva-atrasou (IG 83 s / TikTok 75 s), novo-equipe (55 / 51 s), novo-lanche (67 / 62 s) + capa.jpg + legenda.txt em cada pasta. Enviado para aprovação; Drive não atualizado (arquivos > 7 MB).
+- v2 (17/12, pedido da Paty): lanche — cenas trocadas por equipe junta (IMG_7877 chegada com malas, 8042 duas da equipe lado a lado, 8068, 8078 com madrinhas, 8104 à noite com fotógrafos; quadrinhos 7988, 8148, 8105); emoji 🍽️ → 🍲 (o 🍽️ não renderizava). Equipe — removida a repetição (s8035 aparecia 2x; b8052 aparecia como cena e quadrinho): quadrinho → 8078, cena final de função clara → 8054 (equipe com o véu). Noiva atrasou sem mudança (v1).
