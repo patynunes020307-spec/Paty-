@@ -39,4 +39,4 @@ Correções: "12h/16h" → "12 horas/16 horas"; "sol" → "som"; "buffet"/"Bifin
 - Sem cena real de equipe comendo/bufê servindo no Drive autorizado: no 03 usei bastidores de equipe em função.
 
 ## Log de versões
-- v1 (17/12): exports/novo-noiva-atrasou, novo-equipe, novo-lanche.
+- v1 (17/12): exports/novo-noiva-atrasou (IG 83 s / TikTok 75 s), novo-equipe (55 / 51 s), novo-lanche (67 / 62 s) + capa.jpg + legenda.txt em cada pasta. Enviado para aprovação; Drive não atualizado (arquivos > 7 MB).
