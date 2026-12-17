@@ -6,6 +6,7 @@ import { CORTES, CorteFilme, duracaoCorte, FPS } from "./CorteFilme";
 import { DIARIO, Diario, duracaoDiario } from "./Diario";
 import { CapaFalado, duracaoFalado, Falado } from "./Falado";
 import { CapaFaladoN, duracaoFaladoN, FaladoN } from "./Falado2";
+import { CapaFaladoNovo, duracaoFaladoNovo, FaladoNovo } from "./FaladoNovo";
 import {
   ANTES_CONVIDADOS,
   ASSESSORA,
@@ -603,6 +604,80 @@ export const RemotionRoot: React.FC = () => {
           l1: "NÃO É UMA",
           l2: "PESSOA SÓ",
           tam: 170,
+        }}
+        durationInFrames={1}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      {/* Gravação nova de 16/12/2026 (filtro da Paty mantido) */}
+      {(
+        [
+          ["N1", "NovoNoivaAtrasou"],
+          ["N2", "NovoEquipe"],
+          ["N3", "NovoLanche"],
+        ] as const
+      ).flatMap(([video, nome]) =>
+        (
+          [
+            ["base", ""],
+            ["direct", "Instagram"],
+            ["tiktok", "TikTok"],
+          ] as const
+        ).map(([variante, suf]) => (
+          <Composition
+            key={nome + suf}
+            id={nome + suf}
+            component={FaladoNovo}
+            defaultProps={{ video, variante }}
+            durationInFrames={duracaoFaladoNovo({ video, variante })}
+            fps={FPS}
+            width={1080}
+            height={1920}
+          />
+        )),
+      )}
+      <Composition
+        id="CapaNovoNoivaAtrasou"
+        component={CapaFaladoNovo}
+        defaultProps={{
+          video: "N1" as const,
+          inicio: 2.5,
+          l1: "A NOIVA",
+          l2: "ATRASOU 1H20",
+          tam: 176,
+          tam2: 132,
+        }}
+        durationInFrames={1}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="CapaNovoEquipe"
+        component={CapaFaladoNovo}
+        defaultProps={{
+          img: "brutos/novo/s8052.jpg",
+          l1: "NÃO É UMA",
+          l2: "PESSOA SÓ",
+          tam: 176,
+        }}
+        durationInFrames={1}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="CapaNovoLanche"
+        component={CapaFaladoNovo}
+        defaultProps={{
+          video: "N3" as const,
+          inicio: 2.5,
+          topo: true,
+          l1: "OBRIGAÇÃO OU",
+          l2: "RESPONSABILIDADE?",
+          tam: 124,
+          tam2: 96,
         }}
         durationInFrames={1}
         fps={FPS}

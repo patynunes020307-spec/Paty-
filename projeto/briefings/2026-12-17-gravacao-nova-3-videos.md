@@ -1,0 +1,42 @@
+# Gravação nova da Paty — 3 Reels falados (pedido de 16/12/2026)
+- Data: 17/12/2026 | Slug: novo-* | Status: prévia para aprovação (nada publicado/agendado)
+
+## Pedido
+Pasta do Drive "Gravacao Paty 2026-12-16 - 3 videos novos para Claude" (1eV_p-P210I0C-sEwdgg236nfR92w5bVq).
+Manter filtro, cor, imagem e voz da Paty como estão. Acrescentar: cortes no ritmo da fala (só pausas longas/erros/repetições),
+legenda GIGANTE com palavras de destaque, cenas reais ligadas à fala (tela cheia em alguns momentos; quadrinhos acima da cabeça em outros),
+emojis com moderação, só material real da Impactar. Capas chamativas. Entregar por vídeo: Instagram (CTA direct), TikTok (CTA comentários), capa, legenda do post.
+
+## Guia conferido
+Notion "Guia de Publicações — fonte única", versão de 15/12/2026 (consultado em 16/12). Estilo "falado com camadas" (liberado 11/12), logo só na capa,
+final sem logo com cena real + frase e CTA na etiqueta, Cormorant + Montserrat, cores oficiais.
+
+## Brutos (originais/lote-2026-12-16-novo, baixados do Drive, tamanhos conferidos)
+| Arquivo | Duração | Formato | Tema |
+|---|---|---|---|
+| 01-noiva-atrasou-novo.mov | 88,2 s | 1080×1920 30 fps H.264 | A noiva atrasou |
+| 02-equipe-funcao-novo.mp4 | 55,1 s | 1080×1920 30 fps HEVC | Funções da equipe |
+| 03-video-novo.mp4 | 67,2 s | 1080×1920 30 fps HEVC | Lanche dos fornecedores |
+Cópias em public/brutos/novo/paty1–3.mp4 recodificadas para H.264 (CRF 15) sem nenhum ajuste de cor.
+O 02 termina cortado ("…no direct que a gente"); a versão Instagram termina em "direct".
+
+## Transcrição (local: whisper.cpp medium, -mc 0, -dtw medium)
+Correções: "12h/16h" → "12 horas/16 horas"; "sol" → "som"; "buffet"/"Bifinha" → "bufê"; "make-off" → "making of".
+
+## Edição (src/FaladoNovo.tsx, dados em src/naDataNovo.ts)
+- Cortes: silencedetect (−32 dB; −26 dB no 02, mais alto), pausas ≥ 0,3 s removidas com 0,12 s de folga; tomadas sem repetição.
+- Legenda: 2 palavras por vez, Montserrat 118 px / destaque em Cormorant itálico 158 px nude/verde-água.
+- Emojis estáticos (2 por vídeo): 01 ⏰ atrasou, 😌 tranquila; 02 💐 buquê, 😌 relaxar; 03 🍽️ refeição, ⏰ horário.
+- B-roll: Lidiane & Thiago (05 Fotos e vídeos para usar — autorizados) e bastidores 09/08/2025 (IMG_7969…8146).
+- Final (só versões Instagram/TikTok): cena real + frase + CTA na etiqueta.
+- TikTok termina antes da chamada falada para o direct.
+
+## Pontos para a Paty
+- ⚠ Guia proíbe "emojis animados"; usei emojis ESTÁTICOS (pedido dela). Confirmar.
+- ⚠ Guia pede legenda palavra-por-palavra "pequena"; pedido atual é "gigante" — segui o pedido mais recente.
+- ⚠ Durações 47–83 s × Guia 15–20 s (exceção "Paty & Vivi respondem").
+- ⚠ 02 cita "plano Premium: profissional exclusiva para a noiva por cinco horas" — conferir na proposta vigente antes de publicar.
+- Sem cena real de equipe comendo/bufê servindo no Drive autorizado: no 03 usei bastidores de equipe em função.
+
+## Log de versões
+- v1 (17/12): exports/novo-noiva-atrasou, novo-equipe, novo-lanche.
