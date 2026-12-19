@@ -9,3 +9,8 @@
 - **Código:** `src/StoriesLG.tsx` (composições LG01…LG06 e LGStoriesCompleto).
 - **Entregável:** `exports/stories-lauren-gustavo-19dez/`. As 6 telas e o Doc de instruções foram para o Drive, subpasta "Stories 19-12 — versão Claude" (1m4AGdtmaYAqXZtTrTEu17IiBsGsIcW6V). O vídeo completo tem 41 MB e a Paty sobe manualmente.
 - **Status 19/12:** montado e entregue para aprovação. Nada publicado nem agendado.
+
+## Próxima sequência: Stories da cerimônia e da festa
+- 19/12: a Paty autorizou usar cenas da cerimônia e da festa em que o casal aparece ("Pode").
+- **Bloqueio:** ainda não chegou mídia da cerimônia nem da festa na pasta do Drive. Última conferência: nada criado depois das 16:48 UTC.
+- **Plano:** 4 a 5 telas de 6 s, no mesmo padrão visual e com a mesma trilha de piano. CTA só na última tela. Sem nome de fornecedor.
