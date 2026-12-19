@@ -25,3 +25,10 @@ for (const weight of ["500", "600"]) {
     weight,
   });
 }
+
+// Montserrat Bold (700) para a linha forte dos Stories (pedido da Paty, 19/12/2026). Arquivo OFL do @fontsource.
+loadFont({
+  family: SANS,
+  url: staticFile("fonts/montserrat-latin-700-normal.woff2"),
+  weight: "700",
+});

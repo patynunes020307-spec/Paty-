@@ -1,4 +1,5 @@
 import { Composition } from "remotion";
+import { StoriesLGCompleto, TELAS, TelaLG } from "./StoriesLG";
 import { MyComposition } from "./Composition";
 import { TesteEdita } from "./TesteEdita";
 import { BastidoresSemana, BASTIDORES_DURACAO } from "./BastidoresSemana";
@@ -684,6 +685,26 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
-    </>
+          {TELAS.map((t, i) => (
+        <Composition
+          key={t.nome}
+          id={"LG" + t.nome.replace(/[^a-zA-Z0-9]/g, "")}
+          component={TelaLG}
+          defaultProps={{ i, comMusica: true }}
+          durationInFrames={180}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+      ))}
+      <Composition
+        id="LGStoriesCompleto"
+        component={StoriesLGCompleto}
+        durationInFrames={1080}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+</>
   );
 };
