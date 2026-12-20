@@ -5,7 +5,6 @@ import { CapaVivi, ReelVivi, VIVI_DUR } from "./ReelVivi";
 import { CapaEncerramento, ENC_DUR, Encerramento } from "./Encerramento";
 import { CapaLinhaDoTempo, CapaLinhaDoTempo2, CapaLinhaDoTempo3, LDT_DUR, LinhaDoTempo } from "./LinhaDoTempo";
 import { MyComposition } from "./Composition";
-import { CapaPlanoBChuva, CAPA_PLANO_B_DUR } from "./PlanoBChuva";
 import { TesteEdita } from "./TesteEdita";
 import { BastidoresSemana, BASTIDORES_DURACAO } from "./BastidoresSemana";
 import { CORTES, CorteFilme, duracaoCorte, FPS } from "./CorteFilme";
@@ -731,7 +730,6 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Encerramento2026-capa" component={CapaEncerramento} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="LinhaDoTempoLG" component={LinhaDoTempo} durationInFrames={Math.round(LDT_DUR * 30)} fps={30} width={1080} height={1920} />
       <Composition id="LinhaDoTempoLG-capa" component={CapaLinhaDoTempo} durationInFrames={1} fps={30} width={1080} height={1920} />
-      <Composition id="PlanoBChuva-capa" component={CapaPlanoBChuva} durationInFrames={CAPA_PLANO_B_DUR} fps={30} width={1080} height={1920} />
       <Composition id="LinhaDoTempoLG-capa2" component={CapaLinhaDoTempo2} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="LinhaDoTempoLG-capa3" component={CapaLinhaDoTempo3} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="LGN-capa-vivi" component={CapaVivi} durationInFrames={1} fps={30} width={1080} height={1920} />
