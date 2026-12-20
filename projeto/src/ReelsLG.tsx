@@ -35,24 +35,30 @@ const CTA = {
 };
 
 export const PECAS: Record<string, Peca> = {
+  // v2 (20/12, nova direção da Paty): dor → decisão técnica → resolução; CTA discreto só no final.
   chuva: {
-    dur: 18.3,
+    dur: 21.3,
+    forte: true,
     musica: "brutos/lgn/piano_chuva.wav",
     midia: [
       { src: "lg/t3.mp4", de: 0, dur: 3.5 },
-      { src: "lgn/cerimonia.jpg", de: 3.5, dur: 4.0, foto: true, sobe: 170 },
-      { src: "lgn/p1_cer1.mp4", de: 7.5, dur: 3.6 },
-      { src: "lgn/p1_cer2.mp4", de: 11.1, dur: 3.0 },
-      { src: "lgn/p1_cer3.mp4", de: 14.1, dur: 4.2 },
+      { src: "lgn/p1_nuvens.mp4", de: 3.5, dur: 3.5 },
+      { src: "lgn/cerimonia.jpg", de: 7.0, dur: 3.5, foto: true, sobe: 170 },
+      { src: "lgn/p1_cer1.mp4", de: 10.5, dur: 3.6 },
+      { src: "lgn/p1_cer2.mp4", de: 14.1, dur: 3.0 },
+      { src: "lgn/p1_cer3.mp4", de: 17.1, dur: 4.2 },
     ],
     textos: [
-      { de: 0, ate: 3.5, forte: "DEUS SEGUROU", destaque: "a chuva", td: 170 },
-      { de: 3.5, ate: 10.6, forte: "E O SOL VEIO", tf: 92 },
-      { de: 14.6, ate: 18.3, forte: "", destaque: "último sim do ano", td: 118, cta: true },
+      { de: 0, ate: 3.5, forte: "CHOVEU NA VÉSPERA", destaque: "cerimônia ao ar livre", tf: 72, td: 100 },
+      { de: 3.5, ate: 7.0, forte: "PLANO B PRONTO", destaque: "decisão na hora certa", tf: 80, td: 100 },
+      { de: 7.0, ate: 10.5, forte: "DEUS SEGUROU", destaque: "a chuva", td: 170 },
+      { de: 10.5, ate: 14.1, forte: "E O SOL VEIO", tf: 92 },
+      { de: 18.0, ate: 21.3, forte: "", destaque: "último sim do ano", td: 96, cta: true },
     ],
   },
   contratos: {
     dur: 20.0,
+    forte: true,
     musica: "brutos/lgn/piano_prova.wav",
     midia: [
       { src: "lg/t1.jpg", de: 0, dur: 3.5, foto: true, sobe: 200 },
@@ -64,15 +70,16 @@ export const PECAS: Record<string, Peca> = {
       { src: "lgn/p2_bolo.mp4", de: 17.5, dur: 2.5 },
     ],
     textos: [
-      { de: 0, ate: 3.5, forte: "NÃO É SÓ RECEPÇÃO", destaque: "foram meses", tf: 66 },
-      { de: 3.5, ate: 7.0, forte: "PLANEJAMENTO", destaque: "à distância" },
-      { de: 7.0, ate: 10.5, forte: "FORNECEDOR COM FORNECEDOR", destaque: "contrato com contrato", tf: 66, td: 108 },
-      { de: 10.5, ate: 15.5, forte: "NO DIA", destaque: "conferindo tudo", td: 130 },
-      { de: 16.0, ate: 20.0, forte: "", destaque: "do sim ao bolo", td: 128, cta: true },
+      { de: 0, ate: 3.5, forte: "CASAL MORANDO FORA", destaque: "casamento em Ouro Preto", tf: 62, td: 94 },
+      { de: 3.5, ate: 7.0, forte: "VISITA TÉCNICA", destaque: "planejamento à distância", tf: 80, td: 92 },
+      { de: 7.0, ate: 10.5, forte: "CONTRATO COM CONTRATO", destaque: "fornecedor com fornecedor", tf: 64, td: 88 },
+      { de: 10.5, ate: 15.5, forte: "NO DIA", destaque: "tudo conferido", td: 130 },
+      { de: 16.8, ate: 20.0, forte: "", destaque: "do sim ao bolo", td: 96, cta: true },
     ],
   },
   danca: {
     dur: 24.8,
+    forte: true,
     musica: "brutos/lgn/piano_danca.wav",
     midia: [
       { src: "lgn/p3_danca1.mp4", de: 0, dur: 7.0 },
@@ -83,7 +90,7 @@ export const PECAS: Record<string, Peca> = {
     textos: [
       { de: 0, ate: 6.0, forte: "PRIMEIRA DANÇA", destaque: "só os dois", tf: 80 },
       { de: 15.3, ate: 21.0, forte: "E O BRINDE", destaque: "em cascata", tf: 84 },
-      { de: 21.5, ate: 24.8, forte: "", destaque: "pra fechar o ano", td: 120, cta: true },
+      { de: 21.5, ate: 24.8, forte: "", destaque: "pra fechar o ano", td: 96, cta: true },
     ],
   },
   equipe: {
@@ -102,7 +109,7 @@ export const PECAS: Record<string, Peca> = {
       { de: 4.0, ate: 7.5, forte: "ANTES DE TUDO", destaque: "a equipe alinhada", td: 120 },
       { de: 7.5, ate: 11.5, forte: "O CORTEJO", destaque: "no tempo certo", td: 130 },
       { de: 11.5, ate: 16.0, forte: "A CAUDA NA MÃO", destaque: "pra noiva só andar", tf: 76, td: 126 },
-      { de: 16.3, ate: 20.0, forte: "", destaque: "isso é cerimonial", td: 124, cta: true },
+      { de: 16.6, ate: 20.0, forte: "", destaque: "isso é cerimonial", td: 96, cta: true },
     ],
   },
   // Stories da peça 1: tela 1 com espaço livre para a enquete do app; tela 2 com a virada do tempo.
@@ -172,7 +179,7 @@ export const ReelLG: React.FC<{ peca: string; versao: Versao }> = ({ peca, versa
                 <Entra sf={p.forte} de={t.de} ate={t.ate} dur={p.dur} style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 600, fontSize: t.td ?? 130, lineHeight: 1.05, color: COR.nude, whiteSpace: "nowrap" }}>
                   {t.destaque}
                 </Entra>
-                <Entra sf={p.forte} de={t.de} ate={t.ate} dur={p.dur} atraso={0.4} style={{ fontFamily: SANS, fontWeight: 700, fontSize: 56, maxWidth: 960, letterSpacing: 1.5, lineHeight: 1.15, marginTop: 18 }}>
+                <Entra sf={p.forte} de={t.de} ate={t.ate} dur={p.dur} atraso={0.4} style={{ fontFamily: SANS, fontWeight: 700, fontSize: 46, maxWidth: 900, letterSpacing: 1.5, lineHeight: 1.2, marginTop: 12 }}>
                   {CTA[versao as "ig" | "tiktok"]}
                 </Entra>
               </>
