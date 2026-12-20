@@ -282,3 +282,16 @@ export const CapaLinhaDoTempo2: React.FC = () => (
     </AbsoluteFill>
   </AbsoluteFill>
 );
+
+// Capa pedida pela Paty em 20/12 (retrato da Lauren com buquê, céu e serra). Texto no topo, sobre o céu, longe do rosto.
+export const CapaLinhaDoTempo3: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: "black" }}>
+    <Img src={staticFile(P + "capa3.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+    <Img src={staticFile("marca/png/script-petroleo.png")} style={{ position: "absolute", top: 1620, left: 760, width: 220 }} />
+    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 40, textAlign: "center" }}>
+      <div style={forte(96)}>LINHA DO TEMPO:</div>
+      <div style={{ ...destaque(128), marginTop: 0 }}>último evento</div>
+      <div style={{ ...destaque(128), marginTop: -14 }}>do ano</div>
+    </AbsoluteFill>
+  </AbsoluteFill>
+);
