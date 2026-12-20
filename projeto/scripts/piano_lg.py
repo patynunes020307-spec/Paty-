@@ -1,12 +1,14 @@
+# Uso: piano_lg.py saida.wav [duracao_s] [bpm] [transpor_semitons]
 # Trilha original de piano gerada em código (sem amostra, sem faixa de terceiros) — Stories 19/12/2026.
 import numpy as np, wave, sys
 SR = 44100
-DUR = 36.0
-BPM = 66
+DUR = float(sys.argv[2]) if len(sys.argv)>2 else 36.0
+BPM = float(sys.argv[3]) if len(sys.argv)>3 else 66
+TR = int(sys.argv[4]) if len(sys.argv)>4 else 0
 beat = 60 / BPM
 out = np.zeros(int(SR * (DUR + 3)))
 
-def hz(m): return 440 * 2 ** ((m - 69) / 12)
+def hz(m): return 440 * 2 ** ((m + TR - 69) / 12)
 
 def note(t, midi, dur, vel):
     n = int(SR * (dur + 2.2)); tt = np.arange(n) / SR

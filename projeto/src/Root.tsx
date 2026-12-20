@@ -1,5 +1,6 @@
 import { Composition } from "remotion";
 import { StoriesLGCompleto, TELAS, TelaLG } from "./StoriesLG";
+import { CAPAS, CapaLG, PECAS, ReelLG } from "./ReelsLG";
 import { MyComposition } from "./Composition";
 import { TesteEdita } from "./TesteEdita";
 import { BastidoresSemana, BASTIDORES_DURACAO } from "./BastidoresSemana";
@@ -705,6 +706,23 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+      {Object.keys(PECAS).flatMap((peca) =>
+        (peca.startsWith("chuvaS") ? (["stories"] as const) : (["ig", "tiktok"] as const)).map((versao) => (
+          <Composition
+            key={peca + versao}
+            id={`LGN-${peca}-${versao}`}
+            component={ReelLG}
+            defaultProps={{ peca, versao }}
+            durationInFrames={Math.round(PECAS[peca].dur * 30)}
+            fps={30}
+            width={1080}
+            height={1920}
+          />
+        )),
+      )}
+      {Object.keys(CAPAS).map((peca) => (
+        <Composition key={"capa" + peca} id={`LGN-capa-${peca}`} component={CapaLG} defaultProps={{ peca }} durationInFrames={1} fps={30} width={1080} height={1920} />
+      ))}
 </>
   );
 };

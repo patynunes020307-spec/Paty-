@@ -14,3 +14,17 @@
 - 19/12: a Paty autorizou usar cenas da cerimônia e da festa em que o casal aparece ("Pode").
 - **Bloqueio:** ainda não chegou mídia da cerimônia nem da festa na pasta do Drive. Última conferência: nada criado depois das 16:48 UTC.
 - **Plano:** 4 a 5 telas de 6 s, no mesmo padrão visual e com a mesma trilha de piano. CTA só na última tela. Sem nome de fornecedor.
+
+## 20/12 — Pedido das 6 peças (Reels IG + TikTok)
+- Mídia nova baixada em `originais/2026-12-19-lauren-gustavo/noite/`. A transcrição foi local, com whisper.cpp e o modelo small; o medium travou.
+- **Feitas:** peças 1, 2 e 3 em `src/ReelsLG.tsx`, saída em `exports/lauren-gustavo-20dez/`.
+  - 1, Deus segurou a chuva: Reel de 18 s + 2 Stories.
+  - 2, Contrato com contrato: 20 s.
+  - 3, Primeira dança e brinde: 25 s.
+  - Trilhas: `scripts/piano_lg.py`, com parâmetros de duração, BPM e transposição.
+- **Bloqueadas por falta de vídeo:**
+  - 4: Paty falando sobre o último evento do ano.
+  - 5: Vivi desejando Feliz Natal.
+  - 6: Paty falando sobre Tendências 2027.
+  - O único vídeo de fala na área externa (h_811de9) é de outra pessoa da equipe, não da Paty: comparei com o vídeo dela de 16/12. Nele ela explica a hora das fotos da noiva.
+- Pasta no Drive: "Conteúdos 20-12 — versão Claude" (1iXPtfu9f7Zs1tOw7iug5SfmKH2GAhkpP). Lá estão as capas, os Stories e as legendas. Os Reels passam de 7 MB e a Paty sobe manualmente.
