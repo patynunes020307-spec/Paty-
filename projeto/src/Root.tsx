@@ -3,6 +3,7 @@ import { StoriesLGCompleto, TELAS, TelaLG } from "./StoriesLG";
 import { CAPAS, CapaLG, PECAS, ReelLG } from "./ReelsLG";
 import { CapaVivi, ReelVivi, VIVI_DUR } from "./ReelVivi";
 import { CapaEncerramento, ENC_DUR, Encerramento } from "./Encerramento";
+import { CapaLinhaDoTempo, LDT_DUR, LinhaDoTempo } from "./LinhaDoTempo";
 import { MyComposition } from "./Composition";
 import { TesteEdita } from "./TesteEdita";
 import { BastidoresSemana, BASTIDORES_DURACAO } from "./BastidoresSemana";
@@ -727,6 +728,8 @@ export const RemotionRoot: React.FC = () => {
       ))}
       <Composition id="Encerramento2026" component={Encerramento} durationInFrames={ENC_DUR * 30} fps={30} width={1080} height={1920} />
       <Composition id="Encerramento2026-capa" component={CapaEncerramento} durationInFrames={1} fps={30} width={1080} height={1920} />
+      <Composition id="LinhaDoTempoLG" component={LinhaDoTempo} durationInFrames={Math.round(LDT_DUR * 30)} fps={30} width={1080} height={1920} />
+      <Composition id="LinhaDoTempoLG-capa" component={CapaLinhaDoTempo} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="LGN-capa-vivi" component={CapaVivi} durationInFrames={1} fps={30} width={1080} height={1920} />
       {Object.keys(CAPAS).map((peca) => (
         <Composition key={"capa" + peca} id={`LGN-capa-${peca}`} component={CapaLG} defaultProps={{ peca }} durationInFrames={1} fps={30} width={1080} height={1920} />

@@ -34,3 +34,10 @@
 - v2 dos Reels 1, 2, 3 e equipe (dor → técnica → resolução, CTA discreto) em `exports/lauren-gustavo-20dez/v2/` e no Drive "Conteúdos 20-12 — v2".
 - Reel falado da Vivi "Ninguém pode ver a noiva pronta" (23 s, fala real 16,0–35,55 s de h_811de9) — `src/ReelVivi.tsx`.
 - Peças 4, 5 e 6 seguem sem material (Paty na área externa, Vivi Feliz Natal, Paty Tendências 2027).
+
+## 20/12 — Reel "Linha do tempo" (prévia, aguardando aprovação)
+- 52,6 s, 7 fases (MESES ATRÁS → FECHAMENTO), sem CTA, sem tela final. Composições `LinhaDoTempoLG` e `LinhaDoTempoLG-capa` (`src/LinhaDoTempo.tsx`).
+- Voz: 4 trechos inteiros da fala original da Paty (v2: planejamento; equipe que chega antes; "a gente conduz"; v1: abertura "Hoje é o último evento do ano...").
+- Cenas sem repetição; vídeo Feliz Natal da Vivi não usado; sem print com telefone, banheiro, depósito ou cortina preta.
+- Som real baixo só na entrada do casal e no brinde (tem música do DJ ao fundo — risco de direitos avisado).
+- Exports em `exports/linha-do-tempo-lg/`; capa + legenda no Drive (pasta "Reel Linha do tempo — PRÉVIA Claude 20-12").
