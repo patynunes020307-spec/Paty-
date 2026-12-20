@@ -21,11 +21,13 @@ import { COR } from "./marca";
 const FPS = 30;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const sombra = "0 2px 5px rgba(0,0,0,0.6), 0 0 22px rgba(0,0,0,0.5), 0 0 48px rgba(0,0,0,0.3)";
+// Sombra reforçada só para cenas muito claras (vestido branco, céu): continua sendo sombra do texto, sem caixa nem véu.
+const sombraForte = "0 0 3px rgba(0,0,0,0.85), 0 2px 8px rgba(0,0,0,0.75), 0 0 26px rgba(0,0,0,0.6), 0 0 60px rgba(0,0,0,0.4)";
 
 type Midia = { src: string; de: number; dur: number; foto?: boolean; sobe?: number };
 type Texto = { de: number; ate: number; forte: string; destaque?: string; tf?: number; td?: number; cta?: boolean };
 export type Versao = "ig" | "tiktok" | "stories";
-type Peca = { midia: Midia[]; textos: Texto[]; musica: string; dur: number; fimCta?: string };
+type Peca = { midia: Midia[]; textos: Texto[]; musica: string; dur: number; fimCta?: string; forte?: boolean };
 
 const CTA = {
   ig: "MANDA A DATA E A CIDADE NO DIRECT",
@@ -84,6 +86,25 @@ export const PECAS: Record<string, Peca> = {
       { de: 21.5, ate: 24.8, forte: "", destaque: "pra fechar o ano", td: 120, cta: true },
     ],
   },
+  equipe: {
+    dur: 20.0,
+    forte: true,
+    musica: "brutos/lgn/piano_fundo.wav",
+    midia: [
+      { src: "lgn/p4_fita.mp4", de: 0, dur: 4.0 },
+      { src: "lgn/p4_alinha.mp4", de: 4.0, dur: 3.5 },
+      { src: "lgn/p4_cortejo.mp4", de: 7.5, dur: 4.0 },
+      { src: "lgn/p4_cauda.mp4", de: 11.5, dur: 4.5 },
+      { src: "lgn/p4_cadeiras.mp4", de: 16.0, dur: 4.0 },
+    ],
+    textos: [
+      { de: 0, ate: 4.0, forte: "O QUE A EQUIPE FAZ", destaque: "e ninguém vê", tf: 72, td: 140 },
+      { de: 4.0, ate: 7.5, forte: "ANTES DE TUDO", destaque: "a equipe alinhada", td: 120 },
+      { de: 7.5, ate: 11.5, forte: "O CORTEJO", destaque: "no tempo certo", td: 130 },
+      { de: 11.5, ate: 16.0, forte: "A CAUDA NA MÃO", destaque: "pra noiva só andar", tf: 76, td: 126 },
+      { de: 16.3, ate: 20.0, forte: "", destaque: "isso é cerimonial", td: 124, cta: true },
+    ],
+  },
   // Stories da peça 1: tela 1 com espaço livre para a enquete do app; tela 2 com a virada do tempo.
   chuvaS1: {
     dur: 6,
@@ -99,12 +120,12 @@ export const PECAS: Record<string, Peca> = {
   },
 };
 
-const Entra: React.FC<{ de: number; ate: number; dur: number; atraso?: number; children: React.ReactNode; style: React.CSSProperties }> = ({ de, ate, dur, atraso = 0, children, style }) => {
+const Entra: React.FC<{ de: number; ate: number; dur: number; atraso?: number; children: React.ReactNode; style: React.CSSProperties; sf?: boolean }> = ({ de, ate, dur, atraso = 0, children, style, sf }) => {
   const f = useCurrentFrame() / FPS;
   const i = interpolate(f, [de + atraso, de + atraso + 0.5], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   const fimTela = ate >= dur - 0.01;
   const o = fimTela ? 1 : interpolate(f, [ate - 0.3, ate], [1, 0], clamp);
-  return <div style={{ ...style, opacity: i * o, transform: `translateY(${(1 - i) * 50}px)`, textShadow: sombra }}>{children}</div>;
+  return <div style={{ ...style, opacity: i * o, transform: `translateY(${(1 - i) * 50}px)`, textShadow: sf ? sombraForte : sombra }}>{children}</div>;
 };
 
 const Foto: React.FC<{ src: string; sobe: number; dur: number }> = ({ src, sobe, dur }) => {
@@ -148,22 +169,22 @@ export const ReelLG: React.FC<{ peca: string; versao: Versao }> = ({ peca, versa
           >
             {t.cta ? (
               <>
-                <Entra de={t.de} ate={t.ate} dur={p.dur} style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 600, fontSize: t.td ?? 130, lineHeight: 1.05, color: COR.nude, whiteSpace: "nowrap" }}>
+                <Entra sf={p.forte} de={t.de} ate={t.ate} dur={p.dur} style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 600, fontSize: t.td ?? 130, lineHeight: 1.05, color: COR.nude, whiteSpace: "nowrap" }}>
                   {t.destaque}
                 </Entra>
-                <Entra de={t.de} ate={t.ate} dur={p.dur} atraso={0.4} style={{ fontFamily: SANS, fontWeight: 700, fontSize: 56, maxWidth: 960, letterSpacing: 1.5, lineHeight: 1.15, marginTop: 18 }}>
+                <Entra sf={p.forte} de={t.de} ate={t.ate} dur={p.dur} atraso={0.4} style={{ fontFamily: SANS, fontWeight: 700, fontSize: 56, maxWidth: 960, letterSpacing: 1.5, lineHeight: 1.15, marginTop: 18 }}>
                   {CTA[versao as "ig" | "tiktok"]}
                 </Entra>
               </>
             ) : (
               <>
                 {t.forte ? (
-                  <Entra de={t.de} ate={t.ate} dur={p.dur} style={{ fontFamily: SANS, fontWeight: 700, fontSize: t.tf ?? 76, letterSpacing: 3, lineHeight: 1.1, maxWidth: 900 }}>
+                  <Entra sf={p.forte} de={t.de} ate={t.ate} dur={p.dur} style={{ fontFamily: SANS, fontWeight: 700, fontSize: t.tf ?? 76, letterSpacing: 3, lineHeight: 1.1, maxWidth: 900 }}>
                     {t.forte}
                   </Entra>
                 ) : null}
                 {t.destaque ? (
-                  <Entra de={t.de} ate={t.ate} dur={p.dur} atraso={0.4} style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 600, fontSize: t.td ?? 150, lineHeight: 1.05, color: COR.nude, whiteSpace: "nowrap" }}>
+                  <Entra sf={p.forte} de={t.de} ate={t.ate} dur={p.dur} atraso={0.4} style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 600, fontSize: t.td ?? 150, lineHeight: 1.05, color: COR.nude, whiteSpace: "nowrap" }}>
                     {t.destaque}
                   </Entra>
                 ) : null}
@@ -182,10 +203,11 @@ export const ReelLG: React.FC<{ peca: string; versao: Versao }> = ({ peca, versa
 };
 
 // Capa: foto real colorida, gancho curto, logo oficial PNG pequena no canto.
-type Capa = { lx?: number; ly?: number; sobe?: number; foto: string; forte: string; destaque: string; logo: "nude" | "petroleo"; tf?: number; td?: number };
+type Capa = { sf?: boolean; lx?: number; ly?: number; sobe?: number; foto: string; forte: string; destaque: string; logo: "nude" | "petroleo"; tf?: number; td?: number };
 export const CAPAS: Record<string, Capa> = {
   chuva: { lx: 790, ly: 250, sobe: 230, foto: "lgn/cerimonia.jpg", forte: "DEUS SEGUROU", destaque: "a chuva", logo: "petroleo", td: 180 },
   contratos: { lx: 790, ly: 250, foto: "lgn/cadeiras_frame.jpg", forte: "NÃO É SÓ", destaque: "recepção", logo: "nude", tf: 90, td: 180 },
+  equipe: { lx: 790, ly: 250, foto: "lgn/cauda_frame.jpg", forte: "O QUE NINGUÉM VÊ", destaque: "no casamento", logo: "petroleo", tf: 84, td: 170, sf: true },
   danca: { lx: 60, ly: 1000, sobe: 260, foto: "lgn/danca_foto.jpg", forte: "PRIMEIRA DANÇA", destaque: "e o brinde", logo: "petroleo", tf: 84, td: 170 },
 };
 
@@ -196,8 +218,8 @@ export const CapaLG: React.FC<{ peca: string }> = ({ peca }) => {
       <Foto src={"brutos/" + c.foto} sobe={c.sobe ?? 0} dur={1} />
       <Img src={staticFile(`marca/png/script-${c.logo}.png`)} style={{ position: "absolute", top: c.ly ?? 270, left: c.lx ?? 64, width: 230 }} />
       <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 380, textAlign: "center", color: "white" }}>
-        <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: c.tf ?? 96, letterSpacing: 3, lineHeight: 1.1, textShadow: sombra }}>{c.forte}</div>
-        <div style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 600, fontSize: c.td ?? 170, lineHeight: 1.05, color: COR.nude, textShadow: sombra }}>{c.destaque}</div>
+        <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: c.tf ?? 96, letterSpacing: 3, lineHeight: 1.1, textShadow: c.sf ? sombraForte : sombra }}>{c.forte}</div>
+        <div style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 600, fontSize: c.td ?? 170, lineHeight: 1.05, color: COR.nude, textShadow: c.sf ? sombraForte : sombra }}>{c.destaque}</div>
       </AbsoluteFill>
     </AbsoluteFill>
   );
