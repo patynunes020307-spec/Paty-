@@ -41,3 +41,4 @@
 - Cenas sem repetição; vídeo Feliz Natal da Vivi não usado; sem print com telefone, banheiro, depósito ou cortina preta.
 - Som real baixo só na entrada do casal e no brinde (tem música do DJ ao fundo — risco de direitos avisado).
 - Exports em `exports/linha-do-tempo-lg/`; capa + legenda no Drive (pasta "Reel Linha do tempo — PRÉVIA Claude 20-12").
+- 20/12 — Paty decidiu: manter o som real com a música do DJ na entrada e no brinde (risco de direitos avisado). Capa escolhida: CAPA-v2 (Lauren no altar, print do Story dela recortado). Postagem do Reel via Metricool após ela mandar a legenda com os @ dos fornecedores e subir o MP4 no Drive.
