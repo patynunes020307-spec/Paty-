@@ -268,3 +268,17 @@ export const CapaLinhaDoTempo: React.FC = () => (
     </AbsoluteFill>
   </AbsoluteFill>
 );
+
+// Capa escolhida pela Paty em 20/12: Lauren no altar do deck (print do Story dela, recortado sem a interface do app).
+// Texto sobre o céu, longe da noiva; logo oficial pequeno.
+export const CapaLinhaDoTempo2: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: "black" }}>
+    <Img src={staticFile(P + "capa2.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+    <Img src={staticFile("marca/png/script-nude.png")} style={{ position: "absolute", top: 190, left: 810, width: 210 }} />
+    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 360, textAlign: "center" }}>
+      <div style={forte(104)}>LINHA DO TEMPO:</div>
+      <div style={{ ...destaque(150), marginTop: 6 }}>último evento</div>
+      <div style={{ ...destaque(150), marginTop: -6 }}>do ano</div>
+    </AbsoluteFill>
+  </AbsoluteFill>
+);
