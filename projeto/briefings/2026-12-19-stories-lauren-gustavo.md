@@ -28,3 +28,9 @@
   - 6: Paty falando sobre Tendências 2027.
   - O único vídeo de fala na área externa (h_811de9) é de outra pessoa da equipe, não da Paty: comparei com o vídeo dela de 16/12. Nele ela explica a hora das fotos da noiva.
 - Pasta no Drive: "Conteúdos 20-12 — versão Claude" (1iXPtfu9f7Zs1tOw7iug5SfmKH2GAhkpP). Lá estão as capas, os Stories e as legendas. Os Reels passam de 7 MB e a Paty sobe manualmente.
+
+## 20/12/2026 — confirmações da Paty e Reel da Vivi
+- Confirmado pela Paty ("Sim vivo 2 sim 3 sim"): a moça que fala de lapela em h_811de9 é a **Vivi**; o casal autoriza os nomes **Lauren e Gustavo** nas legendas; os pais autorizam as **crianças do cortejo** no Reel da equipe.
+- v2 dos Reels 1, 2, 3 e equipe (dor → técnica → resolução, CTA discreto) em `exports/lauren-gustavo-20dez/v2/` e no Drive "Conteúdos 20-12 — v2".
+- Reel falado da Vivi "Ninguém pode ver a noiva pronta" (23 s, fala real 16,0–35,55 s de h_811de9) — `src/ReelVivi.tsx`.
+- Peças 4, 5 e 6 seguem sem material (Paty na área externa, Vivi Feliz Natal, Paty Tendências 2027).

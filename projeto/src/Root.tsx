@@ -1,6 +1,7 @@
 import { Composition } from "remotion";
 import { StoriesLGCompleto, TELAS, TelaLG } from "./StoriesLG";
 import { CAPAS, CapaLG, PECAS, ReelLG } from "./ReelsLG";
+import { CapaVivi, ReelVivi, VIVI_DUR } from "./ReelVivi";
 import { MyComposition } from "./Composition";
 import { TesteEdita } from "./TesteEdita";
 import { BastidoresSemana, BASTIDORES_DURACAO } from "./BastidoresSemana";
@@ -720,6 +721,10 @@ export const RemotionRoot: React.FC = () => {
           />
         )),
       )}
+      {(["ig", "tiktok"] as const).map((versao) => (
+        <Composition key={"vivi" + versao} id={`LGN-vivi-${versao}`} component={ReelVivi} defaultProps={{ versao }} durationInFrames={Math.round(VIVI_DUR * 30)} fps={30} width={1080} height={1920} />
+      ))}
+      <Composition id="LGN-capa-vivi" component={CapaVivi} durationInFrames={1} fps={30} width={1080} height={1920} />
       {Object.keys(CAPAS).map((peca) => (
         <Composition key={"capa" + peca} id={`LGN-capa-${peca}`} component={CapaLG} defaultProps={{ peca }} durationInFrames={1} fps={30} width={1080} height={1920} />
       ))}
