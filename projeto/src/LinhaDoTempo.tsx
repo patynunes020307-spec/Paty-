@@ -284,14 +284,18 @@ export const CapaLinhaDoTempo2: React.FC = () => (
 );
 
 // Capa pedida pela Paty em 20/12 (retrato da Lauren com buquê, céu e serra). Texto no topo, sobre o céu, longe do rosto.
-export const CapaLinhaDoTempo3: React.FC = () => (
-  <AbsoluteFill style={{ backgroundColor: "black" }}>
-    <Img src={staticFile(P + "capa3.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-    <Img src={staticFile("marca/png/script-petroleo.png")} style={{ position: "absolute", top: 1620, left: 760, width: 220 }} />
-    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 40, textAlign: "center" }}>
-      <div style={forte(96)}>LINHA DO TEMPO:</div>
-      <div style={{ ...destaque(128), marginTop: 0 }}>último evento</div>
-      <div style={{ ...destaque(128), marginTop: -14 }}>do ano</div>
+export const CapaLinhaDoTempo3: React.FC = () => {
+  const pet = COR.petroleo;
+  return (
+    <AbsoluteFill style={{ backgroundColor: "black" }}>
+      <Img src={staticFile(P + "capa3.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      <Img src={staticFile("marca/png/script-petroleo.png")} style={{ position: "absolute", top: 1560, left: 780, width: 210 }} />
+      {/* Texto na parte de baixo, sobre o vestido branco, em petróleo (contraste alto e sem caixa). */}
+      <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 250, textAlign: "center" }}>
+        <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 96, letterSpacing: 3, lineHeight: 1.05, color: pet }}>LINHA DO TEMPO:</div>
+        <div style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 600, fontSize: 128, lineHeight: 1.0, color: pet, marginTop: 4 }}>último evento</div>
+        <div style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 600, fontSize: 128, lineHeight: 1.0, color: pet, marginTop: -14 }}>do ano</div>
+      </AbsoluteFill>
     </AbsoluteFill>
-  </AbsoluteFill>
-);
+  );
+};
