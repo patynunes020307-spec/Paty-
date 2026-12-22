@@ -3,6 +3,7 @@
 **Fonte única:** Notion › Marketing & Conteúdo › 🧭 Guia de Publicações — fonte única
 https://app.notion.com/p/4010c576a2f9813aba6cde5bedf53bb7
 **Versão aplicada:** consolidada de 02/11/2026 (página editada em 10/11/2026).
+**Atualização lida no Notion em 22/12/2026 (vale sobre o que estiver abaixo):** foto e vídeo limpos, SEM degradê, névoa ou véu, nem leve nem só na base. O texto vai em área calma da cena; se não der leitura, mudar o corte, a cor da letra ou a foto. Fotos em cor natural. Reel padrão de 15 a 20 s, um efeito principal por Reel, logo só na capa.
 **Antes de cada produção:** abrir o Guia no Notion e conferir se a versão mudou. Se mudou, atualizar esta ficha e `src/marca.ts` antes de editar.
 Hierarquia: decisão expressa mais recente da Paty → Guia → Calendário Editorial → referências históricas.
 Substitui o "padrão visual v6" (Areia #FAF7F3, selo como tela final), que deixou de valer.
