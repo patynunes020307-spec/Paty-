@@ -1,4 +1,4 @@
-import { Cortejo, DURACAO_CORTEJO, FPS_CORTEJO } from "./Cortejo";
+import { CapaCortejo, Cortejo, DURACAO_CORTEJO, FPS_CORTEJO } from "./Cortejo";
 import { Composition } from "remotion";
 import { MyComposition } from "./Composition";
 import { TesteEdita } from "./TesteEdita";
@@ -614,6 +614,14 @@ export const RemotionRoot: React.FC = () => {
         id="Cortejo"
         component={Cortejo}
         durationInFrames={DURACAO_CORTEJO}
+        fps={FPS_CORTEJO}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="CapaCortejo"
+        component={CapaCortejo}
+        durationInFrames={1}
         fps={FPS_CORTEJO}
         width={1080}
         height={1920}

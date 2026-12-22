@@ -258,7 +258,7 @@ const Tres: React.FC<{ duracao: number }> = ({ duracao }) => {
           <div
             key={c.n}
             style={{
-              opacity: interpolate(frame, [i * 8, i * 8 + 9], [0, 1], clamp),
+              opacity: interpolate(frame, [i * 8 - 9, i * 8], [0, 1], clamp),
             }}
           >
             <Foto c={c} largura={284} altura={990} duracao={duracao} />
@@ -349,5 +349,33 @@ export const Cortejo: React.FC = () => (
     <Sequence from={420} durationInFrames={120}>
       <Final duracao={120} />
     </Sequence>
+  </AbsoluteFill>
+);
+
+// Capa: foto real limpa, gancho no céu, logo oficial pequena no canto
+export const CapaCortejo: React.FC = () => (
+  <AbsoluteFill>
+    <Foto c={F.espera} largura={1080} altura={1920} duracao={1} />
+    <Img
+      src={staticFile("marca/png/script-petroleo.png")}
+      style={{ position: "absolute", right: 90, top: 262, width: 190 }}
+    />
+    <div
+      style={{
+        position: "absolute",
+        left: 96,
+        top: 290,
+        fontFamily: SERIF,
+        fontWeight: 600,
+        fontSize: 128,
+        lineHeight: 1,
+        whiteSpace: "nowrap",
+        color: COR.petroleo,
+      }}
+    >
+      O cortejo
+      <br />
+      <span style={{ fontStyle: "italic" }}>não é uma fila.</span>
+    </div>
   </AbsoluteFill>
 );
