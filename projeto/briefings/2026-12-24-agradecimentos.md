@@ -13,3 +13,7 @@
 
 - `exports/agradecimentos-2026-v2.mp4` e `exports/agradecimentos-2026-capa.jpg` (composições `Agradecimentos` e `CapaAgradecimentos`).
 - **Pendente com a Paty:** aprovação e confirmação de que as pessoas das fotos de eventos podem aparecer. Nada publicado.
+
+## Capa v2 (24/12/2026)
+
+- A Paty preferiu a imagem que ela enviou: `exports/agradecimentos-2026-capa-v2.jpg`. É a THI00438 com as roupas trocadas por IA (Dola AI). Exceção pedida por ela só para esta peça. A marca "Dola AI" ficou fora pelo enquadramento, e ela foi avisada.

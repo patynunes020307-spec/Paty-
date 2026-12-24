@@ -643,6 +643,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="CapaAgradecimentos"
         component={CapaAgradecimentos}
+        defaultProps={{ fundo: "capa-fundo-b" }}
         durationInFrames={1}
         fps={FPS_AGR}
         width={1080}

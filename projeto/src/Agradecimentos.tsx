@@ -384,11 +384,12 @@ export const Agradecimentos: React.FC = () => (
   </AbsoluteFill>
 );
 
-// Capa: foto real do ensaio (THI00438). O fundo do estúdio é só prolongado para cima.
-export const CapaAgradecimentos: React.FC = () => (
+// Capa: "capa-fundo" = foto real do ensaio (THI00438); "capa-fundo-b" = imagem enviada pela Paty.
+// Nas duas, o fundo é só prolongado para cima.
+export const CapaAgradecimentos: React.FC<{ fundo: string }> = ({ fundo }) => (
   <AbsoluteFill style={{ backgroundColor: COR.fundoClaro }}>
     <Img
-      src={staticFile(`${P}capa-fundo.jpg`)}
+      src={staticFile(`${P}${fundo}.jpg`)}
       style={{ width: 1080, height: 1920 }}
     />
     <Img
