@@ -1,3 +1,9 @@
+import {
+  Agradecimentos,
+  CapaAgradecimentos,
+  DURACAO_AGR,
+  FPS_AGR,
+} from "./Agradecimentos";
 import { CapaCortejo, Cortejo, DURACAO_CORTEJO, FPS_CORTEJO } from "./Cortejo";
 import { Composition } from "remotion";
 import { MyComposition } from "./Composition";
@@ -623,6 +629,22 @@ export const RemotionRoot: React.FC = () => {
         component={CapaCortejo}
         durationInFrames={1}
         fps={FPS_CORTEJO}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Agradecimentos"
+        component={Agradecimentos}
+        durationInFrames={DURACAO_AGR}
+        fps={FPS_AGR}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="CapaAgradecimentos"
+        component={CapaAgradecimentos}
+        durationInFrames={1}
+        fps={FPS_AGR}
         width={1080}
         height={1920}
       />
