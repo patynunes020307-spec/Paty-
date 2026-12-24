@@ -17,3 +17,7 @@
 ## Capa v2 (24/12/2026)
 
 - A Paty preferiu a imagem que ela enviou: `exports/agradecimentos-2026-capa-v2.jpg`. É a THI00438 com as roupas trocadas por IA (Dola AI). Exceção pedida por ela só para esta peça. A marca "Dola AI" ficou fora pelo enquadramento, e ela foi avisada.
+
+## Capas v3 (24/12/2026)
+
+- A Paty mandou mais duas imagens (blusa terracota e blusa azul, fundo creme). Capas: `exports/agradecimentos-2026-capa-v3-terracota.jpg` e `-azul.jpg`. Falta ela escolher entre estas e a v2.
