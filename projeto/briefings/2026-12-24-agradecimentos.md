@@ -21,3 +21,4 @@
 ## Capas v3 (24/12/2026)
 
 - A Paty mandou mais duas imagens (blusa terracota e blusa azul, fundo creme). Capas: `exports/agradecimentos-2026-capa-v3-terracota.jpg` e `-azul.jpg`. Falta ela escolher entre estas e a v2.
+- **Escolhida pela Paty: A, terracota** (`exports/agradecimentos-2026-capa-FINAL.jpg`). Falta confirmar as pessoas das fotos de evento antes de postar.
